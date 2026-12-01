@@ -26,7 +26,10 @@
 <script src="assets/vesta-gl.js" defer></script>
 <script src="assets/figures-ornl.js" defer></script>
 <script src="assets/site.js" defer></script>
+<script src="assets/scheme-base.js" defer></script>
+<script src="assets/scheme-flow.js" defer></script>
 <script src="assets/rf-anim.js" defer></script>
+<script src="assets/eon-anim.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#top">Skip to content</a>
@@ -79,7 +82,14 @@ austinellis.org</a>
 <p>These results depend on the accuracy of the potentials, so we first benchmarked fifteen pretrained potentials against DFT along 9,017 reaction pathways.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/ReactionFlow">ReactionFlow on GitHub</a><a href="https://doi.org/10.26434/chemrxiv.15012574/v1">The benchmark, ChemRxiv 2026</a></p>
 </div>
-<figure class="pic mid"><div class="rf-box" data-rf-anim="assets/img/steps/rx-rf-surface.webp" aria-label="An animation on a contour map of a model energy surface: a trajectory wanders in the reactant valley and crosses to the product; the run pauses, both ends relax, a band of images is refined between them and its top image climbs to the saddle; the saddle is checked and the barrier stored; the run resumes."><img src="assets/img/steps/rx-rf-still.webp" width="1440" height="800" alt="ReactionFlow on a model energy surface: the run, the detected bond change, and the six stages from running to resuming" loading="lazy" decoding="async"></div><figcaption>The stages of ReactionFlow, shown on a model energy surface. From my SESAPS 2026 talk.</figcaption></figure>
+<figure class="fig scheme" id="scheme-rf"><img src="assets/img/steps/rx-rf-still.webp" width="1440" height="800" alt="ReactionFlow on a model energy surface: the run, the detected bond change, and the six stages from running to resuming" loading="lazy" decoding="async"></figure>
+
+<div class="prose">
+<h3>Rare events</h3>
+<p>Many reaction steps are too rare to occur during a molecular dynamics run. For these steps, ReactionFlow uses EON to search directly for the saddle points around a state. Each search displaces the atoms from the minimum, climbs to a saddle point with the dimer method, and relaxes the structure on both sides of it. The saddle is kept only if one side relaxes back to the starting state. The searches are repeated until they return only saddles that are already known. A kinetic Monte Carlo step then selects one of these exits with a probability proportional to its rate and advances the clock by the waiting time. Repeating this from each new state follows the system over times that molecular dynamics cannot reach.</p>
+<p>For acetonitrile under pressure, we use these searches to build a network of connected states that begins at the crystal. Random displacements seldom lead to a reaction in a molecular crystal, so the displacement can be directed at the bonds that a step is expected to form or break. Each connected step is then recomputed at constant pressure before it is used in the kinetic model.</p>
+</div>
+<figure class="fig scheme" id="scheme-eon"><img src="assets/img/steps/rx-eon-still.webp" width="1440" height="810" alt="ReactionFlow with EON on a model energy landscape: seven minima joined through eight saddle points, the system in the deepest minimum, and a clock at 96 s" loading="lazy" decoding="async"></figure>
 </section>
 
 <!-- ================= under pressure ================= -->

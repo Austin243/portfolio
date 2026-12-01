@@ -1,9 +1,12 @@
-/* What ReactionFlow does with a reactive molecular dynamics run, as a short looping animation. This is the animation of my
+/* What ReactionFlow does with a reactive molecular dynamics run, as a step-by-step figure. This is the animation of my
    SESAPS 2026 talk, computed here instead of played as a movie: a schematic model surface, and on it a Langevin trajectory,
    the bond watch that pauses it, the relaxation of both ends, a nudged elastic band with a climbing image, the two descents
-   from the saddle that check it, and the stored barrier. Nothing in it is a ReactionFlow result. The surface and the
-   computations are in the first part (the talk's model.mjs), the drawing in the second (its rf_animation.mjs); both are
-   put together by tools/make_rf_anim.py, so edit them there. The page on my work at Oak Ridge (ornl.html) plays it in the box marked data-rf-anim. */
+   from the saddle that check it, and the stored barrier. Nothing in it is a ReactionFlow result. As on the talk's slide, the
+   animation plays in parts, one for each step, and each part ends on a still. The surface and the computations are in the
+   first part of this file (the talk's model.mjs), the drawing in the second (its rf_animation.mjs), and the steps with
+   their text in the third (tools/rf_page.js); all are put together by tools/make_rf_anim.py, so edit them there. The page
+   on my work at Oak Ridge (ornl.html) shows it in the figure with the id scheme-rf, through scheme-flow.js and
+   scheme-base.js. */
 (() => {
   'use strict';
   // ---------------------------------------------------------------- the model surface and the computations on it
@@ -314,7 +317,7 @@
       return (u) => { const target = ease(u); let k = 0; while (k < idx.length - 1 && idx[k] < target) k++; return hist[a + k]; };
     }
     const bandRelax = progress(BAND.hist, 0, BAND.nPlain), bandClimb = progress(BAND.hist, BAND.nPlain - 1, BAND.hist.length);
-    const PARTS = false;
+    const PARTS = true;
     const PHASES = PARTS
       ? [['hold0', 0.4], ['md', 3.7], ['detect', 1.2], ['holdA', 0.5], ['ends', 1.3], ['bandIn', 0.5], ['relax', 1.9], ['climb', 1.2], ['holdB', 0.5], ['check', 2.4], ['holdC', 0.5], ['record', 1.2], ['resume', 2.4], ['hold1', 0.8]]
       : [['hold0', 0.5], ['md', 3.7], ['detect', 1.0], ['ends', 1.0], ['bandIn', 0.4], ['relax', 1.4], ['climb', 0.8], ['check', 1.9], ['record', 1.1], ['resume', 2.0], ['hold1', 0.7], ['fade', 0.6]];
@@ -422,64 +425,56 @@
       return {svg: overlay, phase: phase, note: note};
     }
     function frame(t) {
-      if (t < T0.fade) return state(t);
-      const u = ease(prog(t, 'fade'));
-      return {svg: state(0).svg + `<g opacity="${f((1 - u) * 100) / 100}"><image href="${BG}" width="${Wp}" height="${Hp}"/>${state(T0.fade - 1e-6).svg}</g>`, phase: 'fade', note: ''};
+      return state(Math.max(0, Math.min(TOTAL - 1e-4, t)));
     }
-    return {W: Wp, H: Hp, MAP: MAP, TOTAL: TOTAL, CHIPS: CHIPS, frame: frame};
+    return {W: Wp, H: Hp, MAP: MAP, TOTAL: TOTAL, T0: T0, frame: frame};
   };
   // ---------------------------------------------------------------- in the page
-  // what is going on, said under the picture; the two parts of the check come from the drawing itself
-  const NOTE = { hold0: 'Molecular dynamics', md: 'Molecular dynamics', detect: 'A new bond persists and the run pauses', record: 'Barrier stored', resume: 'The run resumes', hold1: 'The run resumes', fade: 'The run resumes' };
-  let R = null, live = null, chips = [], noteEl = null, t0 = 0, raf = 0, on = false, seen = true, lastDraw = 0, lastPhase = null, lastNote = null;
-  const draw = (now) => {
-    raf = 0;
-    if (!on || !seen || !live) return;
-    if (now - lastDraw >= 32) {   // about thirty pictures a second
-      lastDraw = now;
-      const s = R.frame(((now - t0) / 1000) % R.TOTAL), note = s.note || NOTE[s.phase] || '';
-      live.innerHTML = s.svg;
-      if (s.phase !== lastPhase) {
-        lastPhase = s.phase;
-        const k = R.CHIPS.findIndex((c) => c[1].indexOf(s.phase) >= 0);
-        chips.forEach((e, i) => { e.className = i === k ? 'on' : i < k ? 'done' : ''; });
-      }
-      if (note !== lastNote) { lastNote = note; noteEl.textContent = note; }
+  // the figure of the page: its steps and their text, and the drawing for scheme-flow.js
+  const BG = 'assets/img/steps/rx-rf-surface.webp';
+  // what is going on, said in the corner of the picture; the parts of the refinement and of the check come from the drawing itself
+  const NOTE = { hold0: 'Molecular dynamics', md: 'Molecular dynamics', detect: 'A new bond persists and the run pauses', holdA: 'A new bond persists and the run pauses', record: 'Barrier stored', resume: 'The run resumes', hold1: 'The run resumes' };
+  // the steps, each with the phase of the animation it starts at: a step plays up to the next step's phase
+  const STEPS = [['Run MD', 'hold0'], ['Detect', 'detect'], ['Refine', 'ends'], ['Check', 'check'], ['Record', 'record'], ['Resume', 'resume']];
+  const TEXT = [
+    // Run MD
+    'ReactionFlow runs molecular dynamics and follows the bonds while the run proceeds. At regular intervals it compares each interatomic distance with the sum of the covalent radii of the two atoms. The run is drawn here on a model energy surface with a reactant valley and a product valley. The dashed line marks the distance below which the two atoms count as bonded.',
+    // Detect
+    'A crossing of this line counts only after it has held for three observations, so that a thermal fluctuation is not taken for a reaction. Once the new bond has persisted, the run pauses at a checkpoint. One frame from before the change and one from after it become the starting points of the refinement.',
+    // Refine
+    'Both frames are relaxed, which gives the reactant and the product as minima. A band of seven images is interpolated between them and relaxed with the nudged elastic band method. The highest image then climbs along the band to the saddle point.',
+    // Check
+    'The saddle point is then checked. Its vibrational modes are computed, and exactly one of them must have negative curvature. The saddle is displaced along that mode in both directions and relaxed, and the two sides must end at the reactant and the product.',
+    // Record
+    'Only a saddle that passes both tests gives a barrier, which is an enthalpy when the run is at constant pressure. The reaction is stored with its barrier and with a graph of the bonds that changed, so that the same reaction is recognized when it occurs again.',
+    // Resume
+    'The run then resumes from its checkpoint and continues the trajectory that it would have followed without the pause. Every later reaction is refined in the same way, and we recompute the barriers with DFT afterwards.'
+  ];
+  const key = (style, name) => '<span><em style="' + style + '"></em>' + name + '</span>';
+  window.LP_flowScheme({
+    id: 'scheme-rf', label: 'ReactionFlow in a molecular dynamics run', view: [30, 18, 1380, 636], type: 44, slow: 1.3, text: TEXT,
+    title: 'How ReactionFlow finds a reaction step in a molecular dynamics run.',
+    alt: 'A contour map of a model energy surface. A trajectory wanders in the reactant valley and crosses to the product. The run pauses, both ends relax, a band of images is refined between them and its top image climbs to the saddle. The saddle is checked and the barrier stored, and the run resumes.',
+    legend: key('width:18px;height:3px;border-radius:2px;background:#0072B2', 'trajectory')
+      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #D55E00', 'frame before or after')
+      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #6F7F84', 'band image')
+      + key('width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #BE3E4A', 'saddle point')
+      + '<span><i style="background:#0B7A80"></i>minimum</span>',
+    spec: 'Model energy surface with one reactant and one product valley · the trajectory, the band, the climbing image and the two descents are computed on it, and none of them is a ReactionFlow result · from my SESAPS 2026 talk.',
+    build: (LS) => {
+      const R = build(BG, LS), m = R.MAP, f = (v) => String(Math.round(v * 10) / 10);
+      const label = (x, y, t, o) => '<text x="' + x + '" y="' + y + '" font-family="Arial" ' + o + '>' + t + '</text>';
+      return {
+        parts: STEPS.map((s, i) => ({ name: s[0], from: R.T0[s[1]], to: i + 1 < STEPS.length ? R.T0[STEPS[i + 1][1]] : R.TOTAL })),
+        // the surface, what moves on it, and on top the three labels, which grow when the picture is shown small
+        inner: '<defs><clipPath id="rf-map"><rect x="' + m.x + '" y="' + m.y + '" width="' + m.w + '" height="' + m.h + '" rx="' + m.r + '"/></clipPath></defs>'
+          + '<image href="' + BG + '" width="' + R.W + '" height="' + R.H + '"/><g class="fl-live"></g>'
+          + label(350.1, f(84 + 16 * LS), 'Reactant', 'font-size="' + f(44 * LS) + '" font-weight="bold" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" paint-order="stroke"')
+          + label(1257.2, 610, 'Product', 'font-size="' + f(44 * LS) + '" font-weight="bold" text-anchor="middle" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" paint-order="stroke"')
+          + label(984.8, 608, 'bond forms', 'font-size="' + f(33 * LS) + '" font-style="italic" text-anchor="end" fill="#5B6B70"')
+          + '<path d="M992.8 598h22m-9 -8l9 8l-9 8" fill="none" stroke="#5B6B70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+        frame: (t) => { const s = R.frame(t); return { live: s.svg, note: s.note || NOTE[s.phase] || '' }; }
+      };
     }
-    raf = requestAnimationFrame(draw);
-  };
-  const kick = () => { if (on && seen && !raf) raf = requestAnimationFrame(draw); };
-  const api = {
-    // el: the box to draw in; pic: { bg: the picture of the surface, alt }; width: the box's width plus 44, in px
-    mount(el, pic, width) {
-      // the labels were made for a slide: where the picture is shown small they are drawn larger, to stay near 11 px
-      const LS = Math.max(1, Math.min(1.9, 11.5 * 1380 / (44 * Math.max(120, (width || 600) - 44))));
-      R = build(pic.bg, LS);
-      const m = R.MAP, pad = 10, f = (v) => String(Math.round(v * 10) / 10);
-      const text = (x, y, t, o) => '<text x="' + x + '" y="' + y + '" font-family="Arial" ' + o + '>' + t + '</text>';
-      el.innerHTML = '<svg viewBox="' + (m.x - pad) + ' ' + (m.y - pad) + ' ' + (m.w + 2 * pad) + ' ' + (m.h + 2 * pad) + '" role="img" aria-label="' + (pic.alt || '').replace(/"/g, '&quot;') + '">' +
-        '<defs><clipPath id="rf-map"><rect x="' + m.x + '" y="' + m.y + '" width="' + m.w + '" height="' + m.h + '" rx="' + m.r + '"/></clipPath></defs>' +
-        '<image href="' + pic.bg + '" width="' + R.W + '" height="' + R.H + '"/><g class="rf-live"></g>' +
-        // the labels go on top: the loop's fade back to its start draws the surface again, and would cover them
-        text(350.1, f(84 + 16 * LS), 'Reactant', 'font-size="' + f(44 * LS) + '" font-weight="bold" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" paint-order="stroke"') +
-        text(1257.2, 610, 'Product', 'font-size="' + f(44 * LS) + '" font-weight="bold" text-anchor="middle" fill="#202020" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="5" paint-order="stroke"') +
-        text(984.8, 608, 'bond forms', 'font-size="' + f(33 * LS) + '" font-style="italic" text-anchor="end" fill="#5B6B70"') +
-        '<path d="M992.8 598h22m-9 -8l9 8l-9 8" fill="none" stroke="#5B6B70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '<ol class="rf-chips" aria-hidden="true">' + R.CHIPS.map((c) => '<li>' + c[0] + '</li>').join('') + '</ol><p class="rf-note" aria-hidden="true"></p>';
-      live = el.querySelector('.rf-live'); chips = Array.from(el.querySelectorAll('.rf-chips li')); noteEl = el.querySelector('.rf-note'); lastPhase = lastNote = null;
-      live.innerHTML = R.frame(0).svg;
-      if (typeof IntersectionObserver !== 'undefined') new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; kick(); }).observe(el);
-    },
-    start() { if (on) return; on = true; kick(); },
-    stop() { on = false; },
-    restart() { t0 = performance.now(); lastDraw = 0; kick(); }
-  };
-  window.LP_ANIMS = window.LP_ANIMS || {};
-  window.LP_ANIMS.rf = api;
-  // a box marked data-rf-anim="<the picture of the surface>" plays it; for a visitor who asked for no motion the still inside it stays
-  document.querySelectorAll('[data-rf-anim]').forEach((el) => {
-    if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    api.mount(el, { bg: el.dataset.rfAnim, alt: el.getAttribute('aria-label') || '' }, el.clientWidth + 44);
-    api.start(); api.restart();
   });
 })();

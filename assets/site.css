@@ -359,11 +359,12 @@ h1 { margin: 0 0 0 -3px; font: 400 clamp(54px, 6.5vw, 94px)/.95 var(--serif); fo
 .pl-img { position: absolute; inset: 0; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; margin: 0; padding: 18px 22px 46px; background: #FFFFFF; }
 .pl-img img { display: block; max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; }
 .pl-img figcaption { font: 500 12px/1.35 var(--sans); color: #6B665C; text-align: center; }
-.rf-chips { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 5px; margin: 0; padding: 0; list-style: none; font: 600 11.5px/1 var(--sans); }
-.rf-chips li { padding: 5px 8px; border: 1px solid #C9D3D5; border-radius: 6px; background: #FFFFFF; color: #5B6B70; }
-.rf-chips li.done { border-color: #9CC7C6; background: #E3F0EF; color: #0B7A80; }
-.rf-chips li.on { border-color: #0B7A80; background: #0B7A80; color: #FFFFFF; }
-.rf-note { flex: none; min-height: 1.35em; margin: 0; font: 600 12.5px/1.35 var(--sans); color: #0B7A80; text-align: center; }
+/* a step figure whose picture is a drawing with proportions of its own (the two ReactionFlow figures of ornl.html), and the
+   still that stands in the figure's place where scripts are off */
+.sch-stage.sch-flow { aspect-ratio: auto; height: auto; min-height: 0; }
+.sch-stage.sch-flow svg { display: block; width: 100%; height: auto; }
+.sch-flow.note-top + .sch-info { top: 13px; bottom: auto; }   /* the line in the corner, where the drawing leaves the top corner free */
+.fig.scheme > img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #FFFFFF; }
 /* a page of text with its pictures (ornl.html): prose in the text column, a picture across the page unless it is marked narrower */
 .prose { max-width: var(--main); }
 .prose p { margin: 0 0 14px; font: 400 17.5px/1.6 var(--serif); font-optical-sizing: auto; text-wrap: pretty; }
@@ -376,12 +377,8 @@ h1 { margin: 0 0 0 -3px; font: 400 clamp(54px, 6.5vw, 94px)/.95 var(--serif); fo
 .pic { margin: 0; }
 .pic.mid { max-width: 860px; }
 .pic.narrow { max-width: 720px; }
-.pic img, .rf-box svg { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #FFFFFF; }
+.pic img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); border-radius: 4px; background: #FFFFFF; }
 .pic figcaption { max-width: var(--main); margin: 10px 0 0; font: 400 14px/1.55 var(--sans); color: var(--ink-2); }
-.rf-box { display: flex; flex-direction: column; gap: 10px; }
-.rf-box .rf-chips { font-size: 13px; gap: 6px; }
-.rf-box .rf-chips li { padding: 6px 10px; }
-.rf-box .rf-note { font-size: 14px; }
 .sch-stage.flat canvas.gl { visibility: hidden; }
 .sch-stage.pl-covered .hint, .sch-stage.flat .hint { visibility: hidden; }
 /* a slide: after the steps a scheme draws itself, a figure of the page (two views that turn together) takes the picture's
