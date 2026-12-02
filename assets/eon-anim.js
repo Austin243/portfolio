@@ -445,34 +445,34 @@
   const nu = first.nu.toExponential(1).split('e'), searches = D.attempts.length, found = D.attempts.filter((a) => a.s === 'new' || a.s === 'repeat').length;
   const TEXT = [
     // Push
-    'EON mode starts from a minimum of the energy surface in a fixed cell and searches for the saddle points around it. The model landscape here has several minima, and the system starts in state 0 on the left. Each search begins with a displacement of the atoms away from the minimum, which is 0.5 Å in a random direction in this run.',
+    'EON mode starts from a local minimum in a fixed cell and searches directly for surrounding saddle points. On this multi-well model landscape, the system begins in state 0 on the left. Each search starts by displacing the system away from the minimum (here by 0.5 Å in a random direction).',
     // Guide
-    'A random displacement seldom brings two particular atoms together. When we know which bonds a step forms or breaks, we name them, and each search then moves one such pair of atoms closer together or farther apart. The drawing shows two acetonitrile molecules and the two carbon atoms that a C–C guide moves together. The dimer then starts along this motion. The run in the other steps uses random displacements.',
+    'In a molecular crystal, purely random displacements rarely push two reactive atoms together. When target bonds are known, ReactionFlow can bias the initial displacement to compress or stretch a chosen atom pair. The schematic inset illustrates a C–C guided push between two acetonitrile molecules before the dimer climb begins (the model run shown across the other steps uses unbiased random pushes).',
     // Climb
-    'The dimer method climbs from the displaced structure to a saddle point. It keeps two copies of the system a small distance apart, turns them until they point along the direction of lowest curvature, and moves uphill along that direction while the energy is relaxed in all others. The method needs only forces.',
+    'Starting from the displaced geometry, the dimer method climbs uphill to a first-order saddle point. Using two closely spaced images, it rotates to align with the lowest-curvature mode and steps uphill along that direction while relaxing forces in all orthogonal directions, requiring only forces rather than a full Hessian.',
     // Relax
-    'The structure is then displaced to each side of the saddle and relaxed. The saddle counts as a process only if one side returns to the starting state. The other side is a neighboring state, which is state ' + first.b + ' here.',
+    'Once a saddle point is reached, the system is displaced slightly to both sides and relaxed downhill. The saddle is accepted as a valid escape mechanism only if one side returns to the starting minimum; the opposite side identifies a connected neighboring minimum (here, state ' + first.b + ').',
     // Record
-    'The process is stored with its saddle point, its product and its barrier, which is ' + first.eb.toFixed(2) + ' eV here. Harmonic transition state theory gives the prefactor from the vibrations at the minimum and at the saddle, here ' + nu[0] + ' × 10' + sup(Number(nu[1])) + ' s' + sup(-1) + '. Barrier and prefactor together give the rate of the process at the chosen temperature.',
+    'Each validated mechanism is stored with its saddle geometry, product state, and activation barrier (' + first.eb.toFixed(2) + ' eV here). Harmonic transition state theory computes the prefactor from the vibrational frequencies at the minimum and saddle (' + nu[0] + ' × 10' + sup(Number(nu[1])) + ' s' + sup(-1) + '), yielding the transition rate at the target temperature.',
     // Repeat
-    'One search does not show how many exits a state has, so the search is repeated from the same state. Of the ' + searches + ' searches in this run, ' + found + ' reach one of two saddles, ' + (searches - found - 1) + ' find no saddle, and one finds a saddle between two other minima, which is rejected. The searches end when 20 in a row have returned a saddle that is already known, which corresponds to a confidence of ' + D.confidence + '.',
+    'Because a single search cannot reveal every exit from a basin, EON repeats searches from the same minimum. Of the ' + searches + ' attempts from state 0 in this run, ' + found + ' converge to one of two valid saddles, ' + (searches - found - 1) + ' fail to find a saddle, and one lands on a disconnected saddle between two other minima and is rejected. Searching stops once 20 consecutive attempts return only previously discovered saddles, reaching a confidence threshold of ' + D.confidence + '.',
     // Step
-    'A kinetic Monte Carlo step then moves the system. A random number selects one of the known exits with a probability proportional to its rate, and the clock advances by a waiting time drawn from the summed rates. The two exits here have nearly equal barriers. The step goes to state ' + D.steps[0].b + ', and the clock advances by ' + Math.round(D.steps[0].dt * 1e9) + ' ns.',
+    'Once the exit catalog is complete, a kinetic Monte Carlo step advances the system. A random draw selects an escape pathway in proportion to its rate, and the simulation clock advances by a waiting time sampled from the total escape rate. Here the two exits have nearly equal barriers; the system transitions to state ' + D.steps[0].b + ' and the clock advances by ' + Math.round(D.steps[0].dt * 1e9) + ' ns.',
     // Loop
-    'The same procedure is repeated from each new state. This run finds ' + D.states.length + ' states and ' + D.processes.length + ' saddles. It reaches the deepest minimum within 20 µs and then leaves it only every 10 to 45 s, so its ' + D.steps.length + ' steps cover 96 s of simulated time. The minimum at the top is never entered, because its saddle lies outside the range of barriers that the run keeps.'
+    'This search-and-step cycle repeats from every newly visited state. Across ' + D.steps.length + ' kMC steps, the run discovers ' + D.states.length + ' states and ' + D.processes.length + ' saddle points, reaching the deepest minimum within 20 µs and then escaping only every 10 to 45 s to span 96 s of simulated time. The uppermost minimum is never entered because its connecting saddle exceeds the barrier cutoff.'
   ];
   const key = (style, name) => '<span><em style="' + style + '"></em>' + name + '</span>';
   window.LP_flowScheme({
     id: 'scheme-eon', label: 'ReactionFlow with EON', view: [30, 18, 1380, 774], type: 40, slow: 1, note: 'top', text: TEXT,
-    title: 'How ReactionFlow finds rare reaction steps with EON.',
-    alt: 'A contour map of a model energy landscape with several minima. The system starts in one minimum. A search pushes it away, climbs to a saddle point and relaxes both sides, which gives a new state. Further searches find a second saddle, return to the two known saddles or fail, until the confidence reaches 0.95. A kinetic Monte Carlo step then moves the system to a neighboring state and advances the clock. The searches and steps repeat through seven states while the clock runs from nanoseconds to 96 seconds.',
+    title: 'How ReactionFlow maps rare events and long-timescale kinetics with EON.',
+    alt: 'Contour map of a multi-well model energy landscape showing EON saddle searches from state 0, dimer climbs, downhill connectivity checks, repeated searches to 0.95 confidence, and 12 kinetic Monte Carlo steps spanning nanoseconds to 96 seconds across seven states.',
     legend: '<span><i style="background:#0B7A80"></i>state</span>'
       + key('width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #BE3E4A', 'saddle point')
-      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #0072B2', 'the system')
+      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #0072B2', 'system state')
       + key('width:18px;height:3px;border-radius:2px;background:#D55E00', 'push')
       + key('width:18px;height:3px;border-radius:2px;background:#0072B2', 'climb')
       + key('width:18px;height:3px;border-radius:2px;background:#BE3E4A;opacity:.45', 'failed search'),
-    spec: 'ReactionFlow in EON mode with default settings at 300 K, on a two-dimensional model landscape of Gaussian wells · the searches from state 0 and all states, saddles, barriers, rates and times are from that run · the molecules of step 2 and the bar that stands for the dimer are drawn schematically.',
+    spec: 'ReactionFlow EON mode (default settings, 300 K) on a 2D Gaussian-well landscape · all state-0 searches, states, saddles, barriers, rates, and times come directly from that run · the acetonitrile inset in step 2 and dimer bar are schematic.',
     build: (LS) => EON_BUILD(D, BG, LS)
   });
 })();

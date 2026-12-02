@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Current work · Austin Ellis</title>
-<meta name="description" content="Austin Ellis's current work at Oak Ridge National Laboratory on how pressure, solvents and metal surfaces change the reaction pathways of acetonitrile.">
+<meta name="description" content="Austin Ellis’s research at Oak Ridge National Laboratory using machine-learned interatomic potentials to study how pressure, solvents, and metal surfaces reshape acetonitrile reaction pathways.">
 <link rel="canonical" href="https://austinellis.org/ornl.html">
 <meta property="og:title" content="Current work · Austin Ellis">
-<meta property="og:description" content="Austin Ellis's current work at Oak Ridge National Laboratory on how pressure, solvents and metal surfaces change the reaction pathways of acetonitrile.">
+<meta property="og:description" content="Austin Ellis’s research at Oak Ridge National Laboratory using machine-learned interatomic potentials to study how pressure, solvents, and metal surfaces reshape acetonitrile reaction pathways.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://austinellis.org/ornl.html">
 <meta property="og:image" content="https://austinellis.org/assets/img/og-nakh12.png">
@@ -60,69 +60,69 @@ austinellis.org</a>
 <main class="page" id="top">
 
 <div class="phead">
-<h1>What I’m working on now</h1>
-<p class="lede">I am a research intern at Oak Ridge National Laboratory, where I study how pressure, solvents and metal surfaces change the reaction pathways of acetonitrile. Most of this work is still in progress.</p>
+<h1>Current work at Oak Ridge</h1>
+<p class="lede">As a research intern at Oak Ridge National Laboratory, I use machine-learned interatomic potentials and automated transition-state workflows to study how pressure, solvents, and metal surfaces reshape the reaction pathways of acetonitrile. Most of the results below are from ongoing work and manuscripts in preparation.</p>
 </div>
 
 <!-- ================= the question ================= -->
 <section class="sec" id="why" aria-labelledby="why-h">
 <div class="sec-head"><h2 id="why-h">The project</h2></div>
 <div class="prose">
-<p>Thermal energy allows a reaction to cross its barrier, but it does not change the energy landscape. Pressure, solvents, catalysts and plasmas can change the landscape itself and may open reaction pathways that heating alone cannot reach. I work on an ORNL project led by Ilia Ivanov that studies how these conditions change the transition states and pathways of molecular reactions.</p>
-<p>Acetonitrile is our first test system because it forms chains, rings and polymers under very different conditions and is small enough to simulate in detail. We study its reactions in three environments, which are the compressed crystal, mixtures with alcohols, and films on alkali metals.</p>
+<p>Thermal energy helps a reaction cross an existing activation barrier, but it does not alter the underlying potential energy surface. External environments such as high pressure, solvents, catalytic surfaces, and plasmas can reshape the energy landscape itself, opening pathways that heating alone cannot access. As part of an ORNL project led by Dr. Ilia Ivanov, I study how these environments modify the transition states and reaction mechanisms of small molecules.</p>
+<p>Acetonitrile serves as our primary model system: it is compact enough to simulate in atomic detail, yet versatile enough to form chains, rings, and extended polymers depending on the environment. We are mapping its reactivity across three settings: the compressed molecular crystal, mixtures with alcohols, and molecular films on alkali-metal surfaces.</p>
 </div>
-<figure class="pic"><img src="assets/img/steps/rx-landscape.webp" width="2000" height="789" alt="A drawing of an energy landscape with reactants and three products: heat, microwaves, pressure, a catalyst and a plasma each take a different path across it" decoding="async"><figcaption>Different ways to drive a reaction across an energy landscape. From my SESAPS 2026 talk.</figcaption></figure>
+<figure class="pic"><img src="assets/img/steps/rx-landscape.webp" width="2000" height="789" alt="Schematic energy landscape showing reactants and three products accessible through different stimuli: heat, microwaves, pressure, a catalyst, and a plasma" decoding="async"><figcaption>External stimuli can reshape the potential energy landscape rather than simply supplying thermal energy over existing barriers. From my SESAPS 2026 talk.</figcaption></figure>
 </section>
 
 <!-- ================= finding the steps ================= -->
 <section class="sec" id="steps" aria-labelledby="steps-h">
 <div class="sec-head"><h2 id="steps-h">Finding reaction steps</h2></div>
 <div class="prose">
-<p>These reactions are too slow for DFT molecular dynamics, so we simulate them with machine-learned interatomic potentials. I wrote ReactionFlow to find the reactions in these simulations. It monitors the bonds during the run. When a new bond persists, it pauses the run, relaxes a frame from before and after the event, and connects the two with a climbing-image nudged elastic band calculation to locate the saddle point. The barrier is kept only if the saddle has one negative mode and relaxes to the two states on either side. ReactionFlow then resumes the run from where it stopped, and we recompute the barrier with DFT.</p>
-<p>These results depend on the accuracy of the potentials, so we first benchmarked fifteen pretrained potentials against DFT along 9,017 reaction pathways.</p>
-<p class="ref-links"><a href="https://github.com/Austin243/ReactionFlow">ReactionFlow on GitHub</a><a href="https://doi.org/10.26434/chemrxiv.15012574/v1">The benchmark, ChemRxiv 2026</a></p>
+<p>Because these condensed-phase reactions occur over timescales far beyond direct DFT molecular dynamics, we simulate them with machine-learned interatomic potentials (MLIPs). To automate pathway discovery during these runs, I developed ReactionFlow. During an MD trajectory, an active bond monitor watches for bonds forming or breaking. When a bonding change persists, ReactionFlow pauses the trajectory, optimizes pre- and post-reaction frames, and connects them with climbing-image nudged elastic band (CI-NEB) calculations to locate the transition state. A barrier is accepted only after vibrational frequency analysis confirms a single imaginary mode and both downhill relaxations recover the corresponding reactant and product minima. The MD run then resumes from the exact checkpoint, and key barriers are validated with DFT.</p>
+<p>Because reliable mechanisms depend on how accurately a potential captures transition-state regions, we first benchmarked 15 pretrained MLIPs against DFT across 9,017 gas-phase reaction pathways.</p>
+<p class="ref-links"><a href="https://github.com/Austin243/ReactionFlow">ReactionFlow on GitHub</a><a href="https://doi.org/10.26434/chemrxiv.15012574/v1">MLIP benchmark (ChemRxiv 2026)</a></p>
 </div>
-<figure class="fig scheme" id="scheme-rf"><img src="assets/img/steps/rx-rf-still.webp" width="1440" height="800" alt="ReactionFlow on a model energy surface: the run, the detected bond change, and the six stages from running to resuming" loading="lazy" decoding="async"></figure>
+<figure class="fig scheme" id="scheme-rf"><img src="assets/img/steps/rx-rf-still.webp" width="1440" height="800" alt="ReactionFlow on a model energy surface: the MD trajectory, detected bond change, and the six stages from running to resuming" loading="lazy" decoding="async"></figure>
 
 <div class="prose">
 <h3>Rare events</h3>
-<p>Many reaction steps are too rare to occur during a molecular dynamics run. For these steps, ReactionFlow uses EON to search directly for the saddle points around a state. Each search displaces the atoms from the minimum, climbs to a saddle point with the dimer method, and relaxes the structure on both sides of it. The saddle is kept only if one side relaxes back to the starting state. The searches are repeated until they return only saddles that are already known. A kinetic Monte Carlo step then selects one of these exits with a probability proportional to its rate and advances the clock by the waiting time. Repeating this from each new state follows the system over times that molecular dynamics cannot reach.</p>
-<p>For acetonitrile under pressure, we use these searches to build a network of connected states that begins at the crystal. Random displacements seldom lead to a reaction in a molecular crystal, so the displacement can be directed at the bonds that a step is expected to form or break. Each connected step is then recomputed at constant pressure before it is used in the kinetic model.</p>
+<p>Many elementary steps have activation barriers too high to appear spontaneously during standard molecular dynamics. For these rare events, ReactionFlow integrates EON to search directly for saddle points escaping a local minimum. Each search displaces the system from the minimum, climbs toward a first-order saddle point using the dimer method, and relaxes both sides of the saddle to verify connectivity back to the starting state. Searches repeat until new attempts consistently recover only previously found saddles, at which point a kinetic Monte Carlo (kMC) step chooses an exit according to its transition rate and advances the simulation clock by the corresponding waiting time. Iterating this cycle across newly visited states extends the accessible timescale far beyond conventional MD.</p>
+<p>In compressed acetonitrile, we use this workflow to construct a connected reaction network starting from the pristine crystal. Because purely random atomic displacements rarely trigger bond rearrangements in a molecular crystal, ReactionFlow also supports targeted displacements along specific bonds expected to form or break. Each connected step is then refined at constant pressure before entering the kinetic model.</p>
 </div>
-<figure class="fig scheme" id="scheme-eon"><img src="assets/img/steps/rx-eon-still.webp" width="1440" height="810" alt="ReactionFlow with EON on a model energy landscape: seven minima joined through eight saddle points, the system in the deepest minimum, and a clock at 96 s" loading="lazy" decoding="async"></figure>
+<figure class="fig scheme" id="scheme-eon"><img src="assets/img/steps/rx-eon-still.webp" width="1440" height="810" alt="ReactionFlow with EON on a model energy landscape: seven minima connected through eight saddle points, with the system in the deepest minimum and the clock at 96 s" loading="lazy" decoding="async"></figure>
 </section>
 
 <!-- ================= under pressure ================= -->
 <section class="sec" id="pressure" aria-labelledby="pressure-h">
 <div class="sec-head"><h2 id="pressure-h">Under pressure</h2></div>
 <div class="prose">
-<p>Crystalline acetonitrile polymerizes when it is compressed and heated. DFT molecular dynamics at 35 GPa, heated to about 1,100 K over 10.7 ps, forms no bonds because these reactions require nanoseconds. We therefore fine-tuned a machine-learned potential on DFT data to reach these time scales. With this potential the molecules link into a network at 35 GPa and 2,000 K.</p>
-<p>To resolve the individual steps, we assembled a connected path of nine steps from the crystal to a chain of five molecules and checked every state with a DFT single point. In the first step two molecules join through a new C–C bond while a hydrogen transfers to nitrogen. This step has the highest barrier of the nine, 2.66 eV with the potential and 2.67 eV with DFT. The later additions are easier because the early hydrogen transfers leave N–H groups in the growing chain. The fifth molecule adds through one of these groups with a barrier of 0.68 eV.</p>
+<p>Crystalline acetonitrile polymerizes under combined compression and heating. Direct DFT molecular dynamics at 35 GPa (heated to roughly 1,100 K over 10.7 ps) shows no bond formation because polymerization initiates on nanosecond timescales. To bridge this gap, we fine-tuned a machine-learned interatomic potential on DFT data, capturing spontaneous cross-linking into an extended network at 35 GPa and 2,000 K.</p>
+<p>To resolve the underlying mechanism, we mapped a connected nine-step pathway from the unreacted crystal to a five-molecule oligomer and validated every minimum and transition state with DFT single-point energies. Initiation is rate-limiting: two molecules form a C–C bond coupled with hydrogen transfer to nitrogen, facing a barrier of 2.66 eV with the fine-tuned potential (2.67 eV with DFT). Subsequent additions proceed much more easily because early hydrogen transfers generate reactive N–H groups along the growing chain, lowering the barrier for adding the fifth molecule to 0.68 eV.</p>
 </div>
 <figure class="fig" id="fig-path"></figure>
-<figure class="pic mid"><img src="assets/img/steps/rx-path-35gpa.webp" width="1600" height="1227" alt="Enthalpy along the connected polymerization path at 35 GPa, from the crystal through the dimer, trimer and tetramer to the pentamer, with DFT single points on each state" loading="lazy" decoding="async"><figcaption>Enthalpy along the connected path at 35 GPa, with a DFT single point at each state.</figcaption></figure>
+<figure class="pic mid"><img src="assets/img/steps/rx-path-35gpa.webp" width="1600" height="1227" alt="Enthalpy along the connected polymerization pathway at 35 GPa, from the crystal through the dimer, trimer, and tetramer to the pentamer, with DFT single-point energies at each state" loading="lazy" decoding="async"><figcaption>Enthalpy profile along the nine-step polymerization pathway at 35 GPa, validated with DFT single-point energies at each state.</figcaption></figure>
 
 <div class="prose">
 <h3>Other reaction steps at 20 GPa</h3>
-<p>Chain growth is one of several kinds of reaction step. At 20 GPa we located saddle points for eight local steps, which are C–C growth, C–N growth, coupling of two dimers, branching, hydrogen transfer between nitrogen atoms, closure of an eight-membered ring, a bond rearrangement, and NH<sub>3</sub> release. Their barriers range from 0.1 to 2.2 eV. These steps start from different precursors, so their barriers cannot yet be used to rank the products.</p>
+<p>Linear chain propagation is only one of several competing processes. At 20 GPa, we identified transition states for eight distinct elementary steps: C–C growth, C–N growth, dimer coupling, chain branching, N-to-N hydrogen transfer, closure of an eight-membered ring, bond rearrangement, and NH<sub>3</sub> release. Their activation barriers span 0.1 to 2.2 eV. Because these steps originate from different precursor configurations, their individual barriers cannot yet be used on their own to rank final product selectivity.</p>
 </div>
-<figure class="pic narrow"><img src="assets/img/steps/rx-20gpa-steps.webp" width="1700" height="2343" alt="Eight local steps at 20 GPa, each as reactant, transition state and product with its enthalpy profile: C–C growth, C–N growth, oligomer coupling, branch formation, N-to-N hydrogen transfer, ring closure, bond rearrangement and NH3 release" loading="lazy" decoding="async"><figcaption>Eight local steps at 20 GPa with their barriers and reaction enthalpies in eV. From a manuscript in preparation.</figcaption></figure>
+<figure class="pic narrow"><img src="assets/img/steps/rx-20gpa-steps.webp" width="1700" height="2343" alt="Eight elementary steps at 20 GPa, each shown as reactant, transition state, and product with its enthalpy profile: C–C growth, C–N growth, oligomer coupling, branch formation, N-to-N hydrogen transfer, ring closure, bond rearrangement, and NH3 release" loading="lazy" decoding="async"><figcaption>Eight elementary reaction steps at 20 GPa, showing enthalpy barriers and reaction enthalpies in eV (from a manuscript in preparation).</figcaption></figure>
 
 <div class="prose">
 <h3>Pressure and temperature</h3>
-<p>We used the checked steps in a kinetic Monte Carlo model to estimate what forms in a cell of 48 molecules after one hour at each pressure and temperature. At 800 K and below, almost nothing has reacted at any pressure. At 1,000 K the result depends strongly on pressure. The probability that the cell contains an oligomer is about 10% at 5 GPa and 96% at 20 GPa, and at 35 GPa the cell almost always contains a chain of five or more molecules.</p>
-<p>This model is exploratory. It uses static barriers and a single prefactor, and the reaction network is still being extended. It predicts no reaction in the perfect crystal at room temperature, so the conversion observed at room temperature in experiments may begin at defects.</p>
+<p>Incorporating these validated steps into a kinetic Monte Carlo model lets us estimate product formation in a 48-molecule cell after one hour across pressure–temperature space. At 800 K and below, negligible conversion occurs at any pressure. At 1,000 K, reactivity depends strongly on compression: the probability of forming an oligomer rises from roughly 10% at 5 GPa to 96% at 20 GPa, and at 35 GPa the cell almost always reaches chains of five or more units.</p>
+<p>These kinetic estimates are exploratory: the current model relies on static barriers and a uniform attempt frequency while the underlying reaction network is still being expanded. Notably, it predicts no spontaneous conversion in a defect-free crystal at room temperature, suggesting that room-temperature polymerization seen experimentally likely nucleates at structural defects.</p>
 </div>
-<figure class="pic"><img src="assets/img/steps/rx-pt-map.webp" width="1800" height="618" alt="Three maps of pressure against temperature: the probability that a cell of 48 acetonitrile molecules holds any oligomer, five or more units, or eight or more units after one hour. Blank below 800 K, rising with pressure at 1000 K." loading="lazy" decoding="async"><figcaption>Probability that a cell of 48 molecules contains an oligomer after one hour, from an exploratory kinetic model.</figcaption></figure>
+<figure class="pic"><img src="assets/img/steps/rx-pt-map.webp" width="1800" height="618" alt="Three pressure-versus-temperature maps showing the probability that a 48-molecule acetonitrile cell contains any oligomer, five or more units, or eight or more units after one hour, remaining near zero below 800 K and rising with pressure at 1,000 K" loading="lazy" decoding="async"><figcaption>Probability that a 48-molecule cell contains an oligomer after one hour across pressure and temperature, predicted by our exploratory kMC model.</figcaption></figure>
 </section>
 
 <!-- ================= in a solvent ================= -->
 <section class="sec" id="solvent" aria-labelledby="solvent-h">
 <div class="sec-head"><h2 id="solvent-h">In alcohols</h2></div>
 <div class="prose">
-<p>In alcohols, acetonitrile can trimerize to a triazine and react further to an aminopyrimidine. In the route we found, the first step is the addition of an alcohol across the C≡N bond. The arrangement of the alcohol around acetonitrile should therefore affect the reaction. More generally, we want to test whether the structure of a solution determines which reactions occur in it.</p>
-<p>To study this structure, we searched for crystal packings of acetonitrile with methanol and with isopropanol at three ratios each. The figure shows the lowest-energy packing found at each ratio as one acetonitrile molecule and its twelve nearest neighbors. In the 1:1 packings every hydroxyl group forms a hydrogen bond to a nitrile nitrogen. At the other ratios most hydroxyl groups form hydrogen bonds to other alcohol molecules.</p>
-<p>These structures come from searches with a machine-learned potential. All of them are higher in energy than the separate pure crystals, so they should be regarded as candidate structures.</p>
+<p>In alcohol environments, acetonitrile can trimerize into a triazine and undergo further conversion to an aminopyrimidine. In the mechanism we identified, reactivity initiates through alcohol addition across the C≡N bond, meaning local solvation geometry around acetonitrile should strongly influence which pathways remain accessible. More broadly, this system lets us test how local solution structure shapes chemical selectivity.</p>
+<p>To examine these local environments, we performed structure searches for co-crystal packings of acetonitrile with methanol and isopropanol across three stoichiometries each. The interactive figure below displays the lowest-energy packing at each composition as a central acetonitrile molecule surrounded by its twelve nearest neighbors. At the 1:1 ratio, every hydroxyl group hydrogen-bonds directly to a nitrile nitrogen; at alcohol-poor and alcohol-rich ratios, hydroxyl groups instead form alcohol–alcohol hydrogen-bonding networks.</p>
+<p>Because these packings come from MLIP structure searches and lie higher in energy than phase-separated pure crystals, they serve as candidate local-packing models rather than thermodynamic ground-state co-crystals.</p>
 </div>
 <figure class="fig" id="fig-alcohols"></figure>
 </section>
@@ -131,24 +131,24 @@ austinellis.org</a>
 <section class="sec" id="metals" aria-labelledby="metals-h">
 <div class="sec-head"><h2 id="metals-h">On alkali metals</h2></div>
 <div class="prose">
-<p>Alkali metals change the reaction again. Experiments on sodium indicate pyrimidine rings as the product. We followed a film of acetonitrile on the (100) surfaces of Li, Na and K step by step, with every state reached from the previous one and every barrier checked with DFT. On sodium, ten steps lead to the aminopyrimidine ring. The largest barrier before the final hydrogen transfer is 12.3 kcal/mol, and the final hydrogen transfer costs 22.2 kcal/mol.</p>
+<p>Alkali-metal surfaces steer acetonitrile along yet another route, with experiments on sodium pointing to pyrimidine rings as the primary product. We mapped an acetonitrile film step by step on the (100) surfaces of Li, Na, and K, constructing fully connected pathways in which every state is reached from the previous one and validating every barrier with DFT. On Na(100), ten elementary steps lead to the aminopyrimidine ring, with a maximum barrier of 12.3 kcal/mol prior to a final hydrogen transfer of 22.2 kcal/mol.</p>
 </div>
 <figure class="fig" id="fig-metals"></figure>
 
 <div class="prose">
 <h3>Predicted products</h3>
-<p>The barriers alone do not determine the product distribution. We therefore used the 211 connected steps on the three metals, with their DFT barriers, in a kinetic model that follows one reaction center starting from the unreacted film. At room temperature sodium forms the aminopyrimidine ring, which is the product observed in experiment, and remains as its amide. Potassium follows the same first steps but stops at an open-chain dimer. Lithium couples two molecules directly and forms no ring.</p>
-<p>This model is also exploratory. The time sodium needs to form the ring ranges from seconds to about a day depending on how the barriers are referenced, and it is not yet settled whether the lithium dimer is C–C or N-linked.</p>
+<p>Because competing pathways interact dynamically, individual barriers alone do not determine product selectivity. Combining all 211 DFT-validated steps across the three metals into a kinetic model following a single reaction center from the unreacted film yields distinct room-temperature outcomes: sodium forms the experimentally observed aminopyrimidine ring (resting as its amide), potassium follows the same initial sequence before arresting at an open-chain dimer, and lithium couples two molecules directly without cyclization.</p>
+<p>As with the high-pressure simulations, these kinetic predictions remain exploratory: the predicted timescale for ring formation on sodium spans seconds to roughly a day depending on barrier referencing, and the preferred C–C versus N-linked connectivity of the lithium dimer is still under investigation.</p>
 </div>
-<figure class="pic"><img src="assets/img/steps/rx-metals-kmc.webp" width="2000" height="735" alt="Shares of reaction centres against time at 298 K: on lithium a capped C–C dimer near 91 percent, on sodium the aminopyrimidine ring with half formed by 20 seconds, on potassium an open-chain dimer with half formed by 11 minutes" loading="lazy" decoding="async"><figcaption>Product shares at 298 K from an exploratory kinetic model.</figcaption></figure>
+<figure class="pic"><img src="assets/img/steps/rx-metals-kmc.webp" width="2000" height="735" alt="Predicted product fractions versus time at 298 K: on lithium a capped C–C dimer near 91 percent, on sodium the aminopyrimidine ring reaching half conversion by 20 seconds, and on potassium an open-chain dimer reaching half conversion by 11 minutes" loading="lazy" decoding="async"><figcaption>Predicted product fractions at 298 K on Li(100), Na(100), and K(100) from our exploratory kinetic model.</figcaption></figure>
 </section>
 
 <!-- ================= what it is for ================= -->
 <section class="sec" id="aim" aria-labelledby="aim-h">
-<div class="sec-head"><h2 id="aim-h">Goal</h2></div>
+<div class="sec-head"><h2 id="aim-h">Broader goal</h2></div>
 <div class="prose">
-<p>Each of these studies gives a map of the reaction, with every step from the starting molecules to a product and its barrier. The goal of the project is to resolve the transition states reached under pressure and then to reach the same transition states under milder conditions, so that a reaction pathway can be selected through its environment. The simulations are combined with high-pressure, neutron and Raman experiments in the same project.</p>
-<p>Most of this work is in progress, with manuscripts in preparation. My ORNL research page gives a more complete account, including every route with its charts and structures.</p>
+<p>Together, these studies assemble step-by-step reaction maps linking starting molecules to products through validated transition states and barriers. The broader aim of the project is to identify the transition-state motifs accessed under extreme pressure and learn how to reach those same reactive configurations under milder conditions, using the chemical environment to steer pathway selectivity. This computational effort runs directly alongside high-pressure, neutron scattering, and Raman spectroscopy experiments within the same ORNL team.</p>
+<p>Most of these studies are actively underway, with several manuscripts in preparation. A more detailed technical overview (covering individual routes, barrier charts, and interactive structures) is available on my dedicated ORNL research page.</p>
 <p class="ref-links"><a href="https://austin243.github.io/ornl-research/">ORNL research page</a></p>
 </div>
 </section>

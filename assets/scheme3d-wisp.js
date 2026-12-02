@@ -84,29 +84,29 @@
   // ---------- the page around the picture ----------
   const STEPS = [
     { name: 'Structure', dur: 1900,
-      text: 'The ELF shows where electrons localize in bonds, lone pairs and the cavities of electrides, but it is normally obtained from the occupied orbitals of a DFT calculation. WISP predicts the ELF of each spin channel from the structure alone, so that candidate materials can be screened before any DFT calculation. Its input is the atoms of a crystal, their positions, the cell, and the magnetic moment on each atom. The example is MnPd, with arrows for the moments of ' + D.moments[0].toFixed(2) + ' μ<sub>B</sub> on Mn and ' + D.moments[1].toFixed(2) + ' μ<sub>B</sub> on Pd. Drag to turn it.',
-      alt: 'A piece of the MnPd crystal in 3D. A long arrow through each manganese and a very short one through each palladium show the magnetic moments.' },
+      text: 'The electron localization function (ELF) maps where electrons localize in covalent bonds, lone pairs, and electride cavities, but computing it normally requires a full DFT calculation. WISP predicts spin-resolved ELF directly from crystal structure, enabling rapid screening prior to DFT. Inputs are atomic species, coordinates, unit-cell vectors, and per-atom magnetic moments, illustrated here for MnPd (' + D.moments[0].toFixed(2) + ' μ<sub>B</sub> on Mn, ' + D.moments[1].toFixed(2) + ' μ<sub>B</sub> on Pd). Drag to rotate.',
+      alt: 'MnPd crystal in 3D, with a long arrow on each manganese atom and a short arrow on each palladium atom indicating their magnetic moments.' },
     { name: 'Encode', dur: 3200,
-      text: 'An equivariant network passes messages between atoms up to 5 Å apart, in two rounds. Each atom then carries a set of features that describe its environment. Some of these features are scalars and others have a direction (<i>ℓ</i> = 0, 1, 2), so they rotate with the crystal.',
-      alt: 'Dots run along the links between neighboring atoms, twice, and each atom ends up with a shell around it.' },
+      text: 'An equivariant message-passing network exchanges information between atoms within a 5 Å cutoff across two rounds. Each atom builds a local representation containing both scalar and directional features (<i>ℓ</i> = 0, 1, 2) that rotate equivariantly with the crystal.',
+      alt: 'Two rounds of messages pass along bonds between neighboring atoms, leaving each atom with an encoded local-environment shell.' },
     { name: 'Query', dur: 1900,
-      text: 'The ELF can be requested at any point in the crystal, whether or not the point lies on a grid. The point collects the features of every atom within 5 Å together with the direction to each atom. Drag the point to move it.',
-      alt: 'A query point between the atoms, a sphere of radius 5 angstrom around it, and a line from every atom inside the sphere to the point.' },
+      text: 'WISP can evaluate ELF at any arbitrary 3D coordinate rather than only on a fixed grid. A query point gathers features from all atoms within 5 Å along with their relative displacement vectors. Drag the point to explore the neighborhood.',
+      alt: 'A query point inside the crystal surrounded by a 5-angstrom cutoff sphere, connected by lines to every atom inside the sphere.' },
     { name: 'Decode', dur: 3600,
-      text: 'A small network combines the collected features into a single value between 0 and 1, which is the ELF at that point. Repeating this at many points gives the full field. It is shown here for one cell of the crystal, as a map on a plane through the cell and as a yellow isosurface at 0.30. This is the spin-up channel.',
-      alt: 'Colored dots appear at many query points on a plane through the crystal and merge into a map of the spin-up electron localization function. The picture closes in on one cell: its outline, the map through it, and small yellow isosurfaces near the manganese atoms.' },
+      text: 'A compact decoder maps the aggregated local features to a single scalar ELF value between 0 and 1. Evaluating across many query points reconstructs the full 3D field, shown here for one unit cell as a (110) slice and a yellow isosurface at ELF = 0.30 for the spin-up channel.',
+      alt: 'Sampled query points merge into a spin-up ELF slice across the (110) plane, zooming in on one MnPd unit cell with yellow ELF = 0.30 isosurfaces.' },
     { name: 'Flip spins', dur: 2000,
-      text: 'For the other spin channel, the same network is run again with every moment reversed. The network is constructed so that reversing the moments exchanges the two channels exactly, and this symmetry therefore does not have to be learned. In MnPd the spin-down channel has a large region around Pd that is absent in the spin-up channel.',
-      alt: 'The moment arrows turn over and the map and the yellow isosurface change to the spin-down channel, which has a large region around each palladium atom.' },
+      text: 'To predict the opposite spin channel, the same network runs again with all atomic magnetic moments inverted. Because spin-reversal symmetry is built directly into the architecture, inverting moments swaps spin-up and spin-down outputs identically without needing to learn the symmetry from data. In MnPd, spin down shows a prominent localization region around Pd absent in spin up.',
+      alt: 'The magnetic moment arrows invert and the slice and yellow isosurface switch to the spin-down channel, revealing a large localization region around Pd.' },
     { name: 'Compare', dur: 1300,
-      text: 'WISP is on the left of the line and the DFT calculation is on the right. MnPd was not in the training data. The mean absolute difference here is ' + ((D.mae.up + D.mae.down) / 2).toFixed(3) + ' on the scale of 0 to 1, and it is 0.011 over all 21,922 test structures. Two parts of the model are not shown, a branch for points with no atom within 5 Å and a second network that predicts the moments when only the positions are known.',
-      alt: 'The same cell with a line across the picture: the WISP prediction on the left and the DFT calculation on the right. The two sides match.' },
+      text: 'WISP is shown on the left of the divider and reference DFT on the right for held-out MnPd. The mean absolute error here is ' + ((D.mae.up + D.mae.down) / 2).toFixed(3) + ' on the 0–1 ELF scale (0.011 across all 21,922 held-out structures). Two additional components are omitted from the diagram: a far-field branch for porous regions beyond 5 Å from any atom, and an auxiliary model that predicts atomic moments from geometry alone.',
+      alt: 'Split view of the MnPd cell comparing WISP on the left with reference DFT on the right.' },
     // two slides after the steps drawn here: the two calculations side by side, as views that turn together (fig-wisp)
     { name: 'Side by side', dur: 1500,
-      text: 'WISP (left) and DFT (right) are shown in full, side by side. Turning either view turns the other, and the spin channel can be switched above them. At ELF 0.30 a large region surrounds the Pd atom in the spin-down channel and is absent in the spin-up channel, in both WISP and DFT. WISP has to reproduce this difference between the channels.',
+      text: 'Full 3D views of WISP (left) and DFT (right), linked so rotating either view rotates both; toggle spin channels above. At ELF = 0.30, both models reproduce the pronounced localization lobe around Pd in the spin-down channel and its absence in spin up.',
       slide: { fig: 'fig-wisp', pick: [0, 0] } },
     { name: 'An electride', dur: 1500,
-      text: 'Sc<sub>5</sub>Cl<sub>8</sub> is a known electride, and here WISP receives only its geometry. In addition to the shells around the atoms, the ELF reaches 0.83 at the center of the cut face, 2.2 Å from the nearest atom, in both WISP and DFT. A high ELF alone does not establish an electride, so WISP serves as a first screen for electrides and magnetic materials that selects structures for a full calculation.',
+      text: 'In the known electride Sc<sub>5</sub>Cl<sub>8</sub>, WISP predicts the ELF from atomic geometry alone (using predicted moments). Beyond atomic shells, both WISP and DFT reach an interstitial ELF maximum of 0.83 at the center of the cut face, 2.2 Å from the nearest atom. Because high ELF alone does not establish an electride, WISP serves as a fast initial screen for electrides and magnetic materials before full DFT validation.',
       slide: { fig: 'fig-wisp', pick: [1, 0] } }
   ];
   const GLYPHS = '<svg viewBox="0 0 46 16" width="46" height="16" aria-hidden="true"><g fill="#0B7A80"><circle cx="5" cy="8" r="3.2"/><ellipse cx="19" cy="4.4" rx="2.6" ry="3.4"/><ellipse cx="19" cy="11.6" rx="2.6" ry="3.4"/>' +
@@ -114,7 +114,7 @@
 
   window.LP_scheme(host, {
     label: 'How WISP works', steps: STEPS, hint: 'drag to turn', hintFrom: 0,
-    title: 'How WISP predicts where electrons localize.', cite: cite,
+    title: 'How WISP predicts spin-resolved electron localization.', cite: cite,
     stage: '<canvas class="gl" tabindex="0" role="img"></canvas><canvas class="ov" aria-hidden="true"></canvas>' +
       '<div class="states sch-chan" role="group" aria-label="Spin channel shown" hidden>' +
       '<button type="button" data-ch="up">Spin up · <i>m</i></button><button type="button" data-ch="down">Spin down · −<i>m</i></button><button type="button" data-diff aria-pressed="false" hidden>Difference</button></div>' +
@@ -124,7 +124,7 @@
     legend: '<span><i style="background:#A0489C"></i>Mn</span><span><i style="background:#B4B8B2"></i>Pd</span>' +
       '<span><em class="lg-arrow"></em>moment</span><span><em class="lg-ring"></em>encoded atom</span><span><em class="lg-q"></em>query point</span>' +
       '<span class="lg-elf">ELF 0<b></b>' + VMAX + '</span><span><i class="iso"></i>ELF 0.30</span><span class="lg-diff" hidden>|WISP − DFT| 0<b></b>' + DMAX + '</span>',
-    spec: '<b>MnPd</b> · mp-1902 · <i>a</i> = ' + A.toFixed(3) + ' Å · the map is the (110) plane through Mn · fields on a ' + N + '×' + N + '×' + N + ' grid. The fields, distances and counts are real, and the drawings of the network are schematic.',
+    spec: '<b>MnPd</b> · mp-1902 · <i>a</i> = ' + A.toFixed(3) + ' Å · (110) plane through Mn · fields on a ' + N + '×' + N + '×' + N + ' grid. Fields, distances, and counts come from the calculation; network animations are schematic.',
     make: (api) => {
       const st = api.st, on = api.on, smooth = api.smooth, put = api.put, $ = api.$, $$ = api.$$, stage = api.stage, reduced = api.reduced;
       Object.assign(st, { q: Q0.slice(), flip: 0, flipTo: 0, diff: false, split: 0.62, wipeTo: 0.62, wipeHeld: false, touchedFlip: false });

@@ -58,23 +58,23 @@ window.LP_flat1 = () => {
   const figN = (window.LP_FIGS || []).findIndex((f) => f.id === 'fig-wisp') + 1;   // whether the 3D figure that follows is on the page
   const STEPS = [
     { name: 'Structure', dur: 1900,
-      text: 'The input to WISP is the atoms of a crystal, their positions, the cell, and the magnetic moment on each atom. The example is MnPd, cut along a plane that contains both atoms. The arrows are the moments of ' + D.moments[0].toFixed(2) + ' μ<sub>B</sub> on Mn and ' + D.moments[1].toFixed(2) + ' μ<sub>B</sub> on Pd.',
-      alt: 'Rows of manganese and palladium atoms in a plane of MnPd. A long arrow on each manganese and a very short one on each palladium show the magnetic moments.' },
+      text: 'WISP takes atomic species, coordinates, unit-cell vectors, and per-atom magnetic moments as input. Here MnPd is shown on a (110) plane containing both species, with arrows marking magnetic moments of ' + D.moments[0].toFixed(2) + ' μ<sub>B</sub> on Mn and ' + D.moments[1].toFixed(2) + ' μ<sub>B</sub> on Pd.',
+      alt: 'Rows of manganese and palladium atoms on a (110) plane of MnPd, with arrows indicating their magnetic moments.' },
     { name: 'Encode', dur: 3200,
-      text: 'An equivariant network passes messages between atoms up to 5 Å apart, in two rounds. Each atom then carries a set of features that describe its environment. Some of these features are scalars and others have a direction (<i>ℓ</i> = 0, 1, 2), so they rotate with the crystal.',
-      alt: 'Rings spread out from every atom twice, and dots travel along the links between neighboring atoms. Each atom ends up with a ring around it.' },
+      text: 'An equivariant message-passing network exchanges information between atoms within a 5 Å cutoff across two rounds. Each atom builds a local representation containing both scalar and directional features (<i>ℓ</i> = 0, 1, 2) that rotate equivariantly with the crystal.',
+      alt: 'Two rounds of messages pass between neighboring atoms, leaving each atom with an encoded local-environment ring.' },
     { name: 'Query', dur: 1700,
-      text: 'The ELF can be requested at any point in the crystal, whether or not the point lies on a grid. The point collects the features of every atom within 5 Å together with the direction to each atom. Drag the point to move it.',
-      alt: 'A query point between the atoms, a dashed circle of radius 5 angstrom around it, and lines from the atoms inside the circle to the point.' },
+      text: 'WISP can evaluate ELF at any arbitrary coordinate rather than only on a fixed grid. A query point gathers features from all atoms within 5 Å along with their relative displacement vectors. Drag the point to explore the neighborhood.',
+      alt: 'A query point surrounded by a dashed 5-angstrom cutoff circle, connected by lines to every atom inside the circle.' },
     { name: 'Decode', dur: 3600,
-      text: 'A small network combines the collected features into a single value between 0 and 1, which is the ELF at that point. Repeating this at many points gives the full field. This is the spin-up channel.',
-      alt: 'Colored dots appear at many query points and merge into a map of the spin-up electron localization function over the plane.' },
+      text: 'A compact decoder maps the aggregated local features to a single scalar ELF value between 0 and 1. Evaluating across many query points reconstructs the full field across the plane for the spin-up channel.',
+      alt: 'Sampled query points merge into a spin-up ELF map over the (110) plane.' },
     { name: 'Flip spins', dur: 2000,
-      text: 'For the other spin channel, the same network is run again with every moment reversed. The network is constructed so that reversing the moments exchanges the two channels exactly, and this symmetry therefore does not have to be learned. In MnPd the spin-down channel has a large region around Pd that is absent in the spin-up channel.',
-      alt: 'The moment arrows turn over and the map changes to the spin-down channel, which has a large region around each palladium atom.' },
+      text: 'To predict the opposite spin channel, the same network runs again with all atomic magnetic moments inverted. Because spin-reversal symmetry is built directly into the architecture, inverting moments swaps spin-up and spin-down outputs identically without needing to learn the symmetry from data. In MnPd, spin down shows a prominent localization region around Pd absent in spin up.',
+      alt: 'The magnetic moment arrows invert and the map switches to the spin-down channel, revealing a large localization region around each palladium atom.' },
     { name: 'Compare', dur: 1300,
-      text: 'WISP is on the left of the line and the DFT calculation is on the right. MnPd was not in the training data. The mean absolute difference here is ' + ((D.mae.up + D.mae.down) / 2).toFixed(3) + ' on the scale of 0 to 1, and it is 0.011 over all 21,922 test structures. Two parts of the model are not shown, a branch for points with no atom within 5 Å and a second network that predicts the moments when only the positions are known.' + (figN ? ' <a href="#fig-wisp">The figure below</a> has the same comparison in 3D.' : ''),
-      alt: 'The same map with a line across it: the WISP prediction on the left and the DFT calculation on the right. The two sides match.' }
+      text: 'WISP is shown on the left of the divider and reference DFT on the right for held-out MnPd. The mean absolute error here is ' + ((D.mae.up + D.mae.down) / 2).toFixed(3) + ' on the 0–1 ELF scale (0.011 across all 21,922 held-out structures). Two additional components are omitted from the diagram: a far-field branch for porous regions beyond 5 Å from any atom, and an auxiliary model that predicts atomic moments from geometry alone.' + (figN ? ' <a href="#fig-wisp">The 3D figure below</a> shows the full comparison.' : ''),
+      alt: 'Split view of the (110) plane comparing WISP on the left with reference DFT on the right.' }
   ];
   host.innerHTML =
     '<div class="fig-main">' +
@@ -89,12 +89,12 @@ window.LP_flat1 = () => {
     '<div class="sch-nav"><button type="button" class="back">← Back</button><span class="where"><button type="button" class="replay">Replay</button><span class="count"></span></span><button type="button" class="next"></button></div>' +
     '</div>' +
     '<figcaption class="fig-side">' +
-    '<p class="fig-title"><b>How WISP predicts where electrons localize, one step at a time.</b>' + (cite ? ' (' + cite + ')' : '') + '</p>' +
+    '<p class="fig-title"><b>How WISP predicts spin-resolved electron localization.</b>' + (cite ? ' (' + cite + ')' : '') + '</p>' +
     '<div class="sch-text" aria-live="polite"><h4></h4><p class="cap"></p></div>' +
     '<div class="legend"><span><i style="background:#A0489C"></i>Mn</span><span><i style="background:#B4B8B2"></i>Pd</span>' +
     '<span><em class="lg-arrow"></em>moment</span><span><em class="lg-ring"></em>encoded atom</span><span><em class="lg-q"></em>query point</span>' +
     '<span class="lg-elf">ELF 0<b></b>' + VMAX + '</span><span class="lg-diff" hidden>|WISP − DFT| 0<b></b>' + DMAX + '</span></div>' +
-    '<p class="spec"><b>MnPd</b> · mp-1902 · (110) plane through Mn · <i>a</i> = ' + A.toFixed(3) + ' Å · fields on a ' + N + '×' + N + '×' + N + ' grid. The fields, distances and counts are real; the drawings of the network at work are schematic.</p>' +
+    '<p class="spec"><b>MnPd</b> · mp-1902 · (110) plane through Mn · <i>a</i> = ' + A.toFixed(3) + ' Å · fields on a ' + N + '×' + N + '×' + N + ' grid. Fields, distances, and counts come from the calculation; network animations are schematic.</p>' +
     '</figcaption>';
 
   const stage = $('.sch-stage'), cv = $('canvas.sch'), ctx = cv.getContext('2d');

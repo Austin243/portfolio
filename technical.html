@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HPC and code · Austin Ellis</title>
-<meta name="description" content="The cluster work Austin Ellis used to do by hand at CSUN, and some of his code on GitHub: ReactionFlow, ELFNet, ElecTrace, and more.">
+<meta name="description" content="High-performance computing experience and open-source scientific software by Austin Ellis, including ReactionFlow, ELFNet, and ElecTrace.">
 <link rel="canonical" href="https://austinellis.org/technical.html">
 <meta property="og:title" content="HPC and code · Austin Ellis">
-<meta property="og:description" content="The cluster work Austin Ellis used to do by hand at CSUN, and some of his code on GitHub: ReactionFlow, ELFNet, ElecTrace, and more.">
+<meta property="og:description" content="High-performance computing experience and open-source scientific software by Austin Ellis, including ReactionFlow, ELFNet, and ElecTrace.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://austinellis.org/technical.html">
 <meta property="og:image" content="https://austinellis.org/assets/img/og-nakh12.png">
@@ -54,25 +54,26 @@ austinellis.org</a>
 <main class="page" id="top">
 
 <div class="phead">
-<h1>Things I used to do by hand</h1>
-<p class="lede">For a while I ran two NSF-funded research clusters for CSUN’s College of Science and Mathematics. This is what that involved, back before I could text a chatbot from my phone and have it all done before I got out of bed.</p>
+<h1>HPC and code</h1>
+<p class="lede">Alongside my research, I manage scientific computing infrastructure and write open-source tools for electronic-structure calculations, machine learning, and automated reaction discovery.</p>
 </div>
 
 <!-- ================= S3.1 clusters ================= -->
 <section class="sec" id="hpc" aria-labelledby="hpc-h">
-<div class="sec-head"><h2 id="hpc-h">Clusters</h2></div>
+<div class="sec-head"><h2 id="hpc-h">Clusters</h2>
+<p class="sec-sub">During my M.S. at CSU Northridge, I administered two NSF-funded research clusters for the College of Science and Mathematics.</p></div>
 <div class="row">
 <div>
 <ul class="dash">
-<li>making accounts and groups, fixing permissions, and setting up Samba shares</li>
-<li>keeping an eye on Slurm queues, node states, and GPU jobs</li>
-<li>figuring out why someone’s job died (usually the environment, sometimes the disk)</li>
-<li>building and repairing Python, Conda, CUDA, and compiler setups for VASP, Quantum ESPRESSO, ASE, pymatgen, and PyTorch</li>
-<li>writing Bash and Python scripts to set up VASP jobs, fill in Slurm templates, parse logs, and collect outputs</li>
-<li>cleaning up shared disks when they filled up</li>
-<li>writing down how everything was set up, so the next person could rerun it</li>
+<li>Managing user accounts, groups, file permissions, and Samba shares</li>
+<li>Monitoring Slurm queues, node health, and GPU workloads</li>
+<li>Debugging failed cluster jobs across software environments, compilers, and shared storage</li>
+<li>Building and maintaining Python, Conda, CUDA, and compiler stacks for VASP, Quantum ESPRESSO, ASE, pymatgen, and PyTorch</li>
+<li>Writing Bash and Python automation to generate VASP inputs, populate Slurm templates, parse logs, and collect outputs</li>
+<li>Managing shared disk usage and storage cleanup across research groups</li>
+<li>Documenting cluster configurations and workflows so incoming students can reproduce setups reliably</li>
 </ul>
-<p class="lede">Since starting at ORNL, I’ve set up packages to run on several DOE supercomputers, including Perlmutter and Frontier.</p>
+<p class="lede">At Oak Ridge National Laboratory, I’ve extended this work to DOE supercomputers, deploying and running reactive MLIP workflows on Perlmutter and Frontier.</p>
 </div>
 <aside>
 <div class="side-block">
@@ -86,43 +87,43 @@ austinellis.org</a>
 <!-- ================= S3.2 code ================= -->
 <section class="sec" id="code" aria-labelledby="code-h">
 <div class="sec-head"><h2 id="code-h">Code</h2>
-<p class="sec-sub">Some of my code on GitHub.</p></div>
+<p class="sec-sub">Open-source packages and research tools on GitHub.</p></div>
 <div class="row">
 <div class="log">
 
 <article class="entry repo">
 <h3>ReactionFlow</h3>
-<p>Watches molecular dynamics runs for bonds breaking or forming. When a change sticks, it pauses the run, finds the reaction path with NEB, checks the transition state, then picks the trajectory back up exactly where it left off.</p>
+<p>Automates reaction discovery in reactive molecular dynamics and rare-event searches. An active bond monitor watches MD trajectories for bonds forming or breaking; when a change persists, it pauses the run, locates the transition state with climbing-image NEB, confirms it with frequency and IRC checks, and resumes the trajectory from the exact same state.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/ReactionFlow">GitHub</a></p>
 </article>
 
 <article class="entry repo">
 <h3>ELFNet</h3>
-<p>Predicts a crystal’s electron localization function from its superposed atomic densities. Inference and training code, with the whole dataset on Zenodo.</p>
+<p>Predicts a crystal’s 3D electron localization function directly from superposed atomic densities using a periodic 3D CNN. Includes training and inference code, with the full 326,009-structure dataset hosted on Zenodo.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/ELFNet">GitHub</a><a href="index.html#ref-elfnet">Paper →</a></p>
 </article>
 
 <article class="entry repo">
 <h3>ElecTrace</h3>
-<p>Follows Bader charges, ELF and QTAIM topology, and LOBSTER bonding frame by frame along a VASP NEB path or a pressure series, matching atoms and features from one frame to the next.</p>
+<p>Tracks Bader charges, ELF and QTAIM topology, and LOBSTER bonding descriptors frame by frame along VASP NEB reaction pathways or pressure series, matching atoms and electronic features consistently across frames.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/ElecTrace">GitHub</a></p>
 </article>
 
 <article class="entry repo">
 <h3>layer-toolkit</h3>
-<p>Builds layered VASP inputs from Materials Project prototypes, sets up the relax and SCF runs, and pulls out ELF hotspots and bonding afterward.</p>
+<p>Generates layered VASP input structures from Materials Project prototypes, sets up relaxation and self-consistent calculations, and extracts ELF maxima and bonding descriptors afterward.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/layer-toolkit">GitHub</a></p>
 </article>
 
 <article class="entry repo">
 <h3>calypso-setup</h3>
-<p>Writes the boilerplate for a CALYPSO + VASP structure search: POTCARs, INCARs, input.dat, and job scripts, with a lot of options for 2D searches.</p>
+<p>Automates input generation for CALYPSO + VASP structure searches, including POTCARs, INCARs, input.dat files, and Slurm job scripts, with configurable options for 2D searches.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/calypso-setup">GitHub</a></p>
 </article>
 
 <article class="entry repo">
 <h3>ani-1xnr-npt-driver</h3>
-<p>An experimental PyTorch MD driver for running the ANI-1xnr potential at constant pressure, with restarts, HDF5 trajectories, and a TorchANI patch for stresses.</p>
+<p>An experimental PyTorch molecular dynamics driver for running the ANI-1xnr reactive potential at constant pressure (NPT), with checkpoint restarts, HDF5 trajectories, and a TorchANI stress-tensor patch.</p>
 <p class="ref-links"><a href="https://github.com/Austin243/ani-1xnr-npt-driver">GitHub</a></p>
 </article>
 

@@ -433,34 +433,34 @@
   // the figure of the page: its steps and their text, and the drawing for scheme-flow.js
   const BG = 'assets/img/steps/rx-rf-surface.webp';
   // what is going on, said in the corner of the picture; the parts of the refinement and of the check come from the drawing itself
-  const NOTE = { hold0: 'Molecular dynamics', md: 'Molecular dynamics', detect: 'A new bond persists and the run pauses', holdA: 'A new bond persists and the run pauses', record: 'Barrier stored', resume: 'The run resumes', hold1: 'The run resumes' };
+  const NOTE = { hold0: 'Running molecular dynamics', md: 'Running molecular dynamics', detect: 'Persistent bond change detected; MD paused', holdA: 'Persistent bond change detected; MD paused', record: 'Verified barrier stored', resume: 'Molecular dynamics resumed', hold1: 'Molecular dynamics resumed' };
   // the steps, each with the phase of the animation it starts at: a step plays up to the next step's phase
   const STEPS = [['Run MD', 'hold0'], ['Detect', 'detect'], ['Refine', 'ends'], ['Check', 'check'], ['Record', 'record'], ['Resume', 'resume']];
   const TEXT = [
     // Run MD
-    'ReactionFlow runs molecular dynamics and follows the bonds while the run proceeds. At regular intervals it compares each interatomic distance with the sum of the covalent radii of the two atoms. The run is drawn here on a model energy surface with a reactant valley and a product valley. The dashed line marks the distance below which the two atoms count as bonded.',
+    'ReactionFlow runs molecular dynamics while continuously monitoring bond topology. At fixed intervals, it compares interatomic distances against the sum of covalent radii. On this schematic potential energy surface, the trajectory samples the reactant valley while the dashed threshold marks the distance at which two atoms are considered bonded.',
     // Detect
-    'A crossing of this line counts only after it has held for three observations, so that a thermal fluctuation is not taken for a reaction. Once the new bond has persisted, the run pauses at a checkpoint. One frame from before the change and one from after it become the starting points of the refinement.',
+    'To avoid triggering on brief thermal vibrations, a bond-threshold crossing is accepted only after persisting across three consecutive checks. Once confirmed, ReactionFlow pauses the trajectory at a checkpoint and selects representative pre- and post-reaction frames for refinement.',
     // Refine
-    'Both frames are relaxed, which gives the reactant and the product as minima. A band of seven images is interpolated between them and relaxed with the nudged elastic band method. The highest image then climbs along the band to the saddle point.',
+    'Both selected frames are geometry-optimized into their respective reactant and product minima. ReactionFlow then interpolates a seven-image band between them, relaxes the path with the nudged elastic band (NEB) method, and drives the highest-energy image uphill with climbing-image NEB to locate the saddle point.',
     // Check
-    'The saddle point is then checked. Its vibrational modes are computed, and exactly one of them must have negative curvature. The saddle is displaced along that mode in both directions and relaxed, and the two sides must end at the reactant and the product.',
+    'Each candidate transition state undergoes two verification checks. Vibrational frequency analysis must confirm exactly one imaginary (negative-curvature) mode, and displacing slightly along both directions of that mode must relax cleanly back to the reactant and product minima.',
     // Record
-    'Only a saddle that passes both tests gives a barrier, which is an enthalpy when the run is at constant pressure. The reaction is stored with its barrier and with a graph of the bonds that changed, so that the same reaction is recognized when it occurs again.',
+    'Only transition states passing both verification tests are accepted. ReactionFlow records the barrier (as an enthalpy barrier under constant pressure) alongside a bond-change graph so identical reactions are recognized automatically if they recur.',
     // Resume
-    'The run then resumes from its checkpoint and continues the trajectory that it would have followed without the pause. Every later reaction is refined in the same way, and we recompute the barriers with DFT afterwards.'
+    'With the event logged, molecular dynamics resumes directly from the saved checkpoint without altering the trajectory state. Subsequent reactions are refined in the same manner, and verified barriers are later validated with DFT.'
   ];
   const key = (style, name) => '<span><em style="' + style + '"></em>' + name + '</span>';
   window.LP_flowScheme({
     id: 'scheme-rf', label: 'ReactionFlow in a molecular dynamics run', view: [30, 18, 1380, 636], type: 44, slow: 1.3, text: TEXT,
-    title: 'How ReactionFlow finds a reaction step in a molecular dynamics run.',
-    alt: 'A contour map of a model energy surface. A trajectory wanders in the reactant valley and crosses to the product. The run pauses, both ends relax, a band of images is refined between them and its top image climbs to the saddle. The saddle is checked and the barrier stored, and the run resumes.',
+    title: 'How ReactionFlow detects and refines a reaction during molecular dynamics.',
+    alt: 'Contour map of a schematic potential energy surface showing a trajectory crossing from reactant to product, pausing on bond detection, endpoint relaxation, CI-NEB refinement to the saddle point, frequency and descent verification, barrier storage, and trajectory resumption.',
     legend: key('width:18px;height:3px;border-radius:2px;background:#0072B2', 'trajectory')
-      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #D55E00', 'frame before or after')
-      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #6F7F84', 'band image')
+      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #D55E00', 'pre/post frame')
+      + key('width:12px;height:12px;border-radius:50%;border:2.5px solid #6F7F84', 'NEB image')
       + key('width:0;height:0;border-left:6px solid transparent;border-right:6px solid transparent;border-bottom:11px solid #BE3E4A', 'saddle point')
       + '<span><i style="background:#0B7A80"></i>minimum</span>',
-    spec: 'Model energy surface with one reactant and one product valley · the trajectory, the band, the climbing image and the two descents are computed on it, and none of them is a ReactionFlow result · from my SESAPS 2026 talk.',
+    spec: 'Schematic potential energy surface with reactant and product valleys · trajectory, NEB path, climbing image, and downhill checks are computed analytically on the model surface rather than from a production run · adapted from my SESAPS 2026 talk.',
     build: (LS) => {
       const R = build(BG, LS), m = R.MAP, f = (v) => String(Math.round(v * 10) / 10);
       const label = (x, y, t, o) => '<text x="' + x + '" y="' + y + '" font-family="Arial" ' + o + '>' + t + '</text>';

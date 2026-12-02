@@ -94,26 +94,26 @@
   // ---------- the page around the picture ----------
   const STEPS = [
     { name: 'Structure', dur: 1500,
-      text: 'The ELF shows where electrons localize in bonds, lone pairs and the interstitial space of a lattice, but it requires a DFT calculation, which is too slow for screening thousands of candidates. ELFNet predicts the ELF from the crystal structure alone. The example is the calcium lattice of CaH<sub>6</sub> with the hydrogen removed. The cubic cell has a calcium atom at each corner and one at its center, and it repeats in every direction. Drag to turn it.',
-      alt: 'A cubic cell in 3D with a calcium atom at each corner and one at its center.' },
+      text: 'Computing the electron localization function with DFT is too slow for screening thousands of candidate crystal structures. ELFNet predicts the 3D ELF directly from crystal geometry alone, illustrated here on the bare calcium sublattice of CaH<sub>6</sub> (hydrogen removed). The cubic unit cell has calcium atoms at the corners and body center and tiles periodically in all directions. Drag to rotate.',
+      alt: 'Cubic unit cell in 3D showing calcium atoms at each corner and at the body center.' },
     { name: 'Density', dur: 2200,
-      text: 'The densities of the free atoms are first summed on a grid over the cell. This superposed atomic density (SAD) requires no quantum calculation, only the atomic positions and a table of atomic densities. The grid, with ' + N + ' points along each edge here, is the only input to the network. Each dot is one grid point, and it is larger and bluer where the density is higher.',
-      alt: 'The cell fills with a grid of dots for the superposed atomic density: dense blue clouds around each calcium atom, faint dots between them.' },
+      text: 'First, free-atom electron densities are summed onto a 3D grid across the unit cell. This superposed atomic density (SAD) requires no quantum calculation, using only atomic coordinates and tabulated atomic densities. The resulting ' + N + '×' + N + '×' + N + ' grid is the sole input to the network; larger, deeper-blue dots indicate higher density.',
+      alt: '3D grid of dots representing the superposed atomic density, concentrated around each calcium atom and fainter in the interstitial space.' },
     { name: 'Convolve', dur: 2400,
-      text: 'The network is built from 3D convolutions. Each convolution updates every grid point from the 5 × 5 × 5 block of points around it. Where the block extends past a face of the cell, it wraps around to the opposite face because the crystal is periodic. The orange dots are the points of one block. Drag it to a face or a corner.',
-      alt: 'A small cube of five by five by five grid points, drawn in orange, sticks out through one face of the cell. The part that sticks out reappears at the opposite face.' },
+      text: 'The network uses periodic 3D convolutions that update each grid point from its surrounding 5 × 5 × 5 neighborhood. Whenever the kernel crosses a cell boundary, it wraps to the opposite face to preserve crystal periodicity. Orange dots highlight one kernel neighborhood; drag the point toward a face or corner to observe wrapping.',
+      alt: 'An orange 5×5×5 kernel neighborhood extending past one cell face and wrapping onto the opposite face.' },
     { name: 'Stack', dur: 4400,
-      text: 'Sixteen residual blocks follow, each with two convolutions, with an attention block after every fourth. The grid keeps its size throughout. Each block extends the range of points that influence a given point, and in this cell four blocks are enough to cover all of it.',
-      alt: 'The grid points that influence one point turn orange block by block: the region grows, wraps around the faces, and fills the whole cell.' },
+      text: 'Sixteen residual blocks follow (two convolutions each), interleaved with attention blocks after every fourth layer while preserving full grid resolution throughout. Each block expands the receptive field of a grid point; in this cell, four blocks already span the entire unit cell.',
+      alt: 'The orange receptive field of one grid point expands block by block, wraps across cell faces, and spans the full unit cell.' },
     { name: 'Read out', dur: 2400,
-      text: 'A final convolution and a sigmoid convert the 32 values at each grid point into one value between 0 and 1. This is the predicted ELF on the same grid as the input. The map shows it on a plane through the middle of the cell, and the yellow isosurface is at ' + ISO + '. The whole prediction is a single pass through the network.',
-      alt: 'The dots of the density give way to a map of the predicted electron localization function on a plane through the middle of the cell, and a yellow isosurface appears in the cell.' },
+      text: 'A final convolution and sigmoid activation compress the 32 channels at each grid point into a single predicted ELF value between 0 and 1 on the original grid. Shown here are the mid-cell plane and the yellow ELF = ' + ISO + ' isosurface, computed in a single forward pass.',
+      alt: 'The density grid transitions into a predicted ELF map on the mid-cell plane alongside the yellow ELF isosurface.' },
     { name: 'Compare', dur: 1300,
-      text: 'ELFNet is on the left of the line and the DFT calculation of the same lattice is on the right. Between the atoms both show the same network of high ELF, and the small spheres mark the hydrogen positions of CaH<sub>6</sub> on it. The two differ close to the nuclei. ELFNet was trained on 326,009 structures from about −50 to 500 GPa, and according to the paper the workflow is about 345 times faster than computing the ELF with VASP.',
-      alt: 'The cell with a line across the picture: the ELFNet prediction on the left and the DFT calculation on the right, and small spheres at the hydrogen sites of CaH6.' },
+      text: 'ELFNet (left) and reference DFT (right) agree closely across the interstitial network of high ELF, where small spheres mark the actual hydrogen positions of CaH<sub>6</sub>. Differences appear mainly near atomic nuclei because training weights interstitial regions most heavily. Trained on 326,009 structures spanning roughly −50 to 500 GPa, ELFNet runs about 345× faster than computing ELF with VASP.',
+      alt: 'Split view of the CaH6 calcium sublattice comparing ELFNet on the left with reference DFT on the right, with small spheres marking the hydrogen sites.' },
     // a slide after the steps drawn here: the two calculations side by side, as views that turn together (fig-elfnet)
     { name: 'Side by side', dur: 1500,
-      text: 'ELFNet (left) and DFT (right) are shown in full, side by side. Turning either view turns the other. In both, the yellow isosurface encloses the hydrogen sites of CaH<sub>6</sub>, which are drawn as small spheres. ELFNet is intended for this kind of fast first screening of many metal lattices, such as hosts for new superhydrides, before any DFT calculation.',
+      text: 'Full 3D comparison of ELFNet (left) and DFT (right), linked so both views rotate together. In both calculations, the yellow isosurface traces the interstitial network enclosing the hydrogen sites of CaH<sub>6</sub> (small spheres). ELFNet enables rapid initial screening of bare metal sublattices as candidate superhydride hosts prior to full DFT calculations.',
       slide: { fig: 'fig-elfnet', pick: [0, 0] } }
   ];
   let strip = '<span class="b" data-k="stem">Stem</span>';
@@ -122,7 +122,7 @@
 
   window.LP_scheme(host, {
     label: 'How ELFNet works', steps: STEPS, hint: 'drag to turn', hintFrom: 0,
-    title: 'How ELFNet predicts an ELF map from a crystal structure.', cite: cite,
+    title: 'How ELFNet predicts a 3D ELF map from crystal structure.', cite: cite,
     stage: '<canvas class="gl" tabindex="0" role="img"></canvas><canvas class="ov" aria-hidden="true"></canvas>' +
       '<div class="sch-net" aria-hidden="true" hidden>' + strip + '</div>' +
       '<div class="sch-read" hidden><canvas class="sig" aria-hidden="true"></canvas><div><p class="k"></p><p class="v"></p></div></div>' +
@@ -130,7 +130,7 @@
       '<button type="button" class="sch-q" aria-label="Grid point. Drag it, or move it with the arrow keys." hidden></button>',
     legend: '<span><i style="background:#5E93B8"></i>Ca</span><span><em class="lg-k"></em>5 × 5 × 5 block</span><span><i style="background:#DAE0E8"></i>H site of CaH₆</span>' +
       '<span class="lg-sad">density, low<b></b>high</span><span class="lg-elf">ELF 0<b></b>' + VMAX + '</span><span><i class="iso"></i>ELF ' + ISO + '</span>',
-    spec: '<b>Ca lattice of CaH<sub>6</sub></b> · <i>a</i> = ' + A.toFixed(3) + ' Å · the ELF map is the plane through the middle of the cell · density and ELFNet on a ' + N + '×' + N + '×' + N + ' grid, DFT on ' + ND + '×' + ND + '×' + ND + ' · FlatResNet3D, 4,232,989 parameters. The fields are real, and the drawings of the network are schematic.',
+    spec: '<b>Ca lattice of CaH<sub>6</sub></b> · <i>a</i> = ' + A.toFixed(3) + ' Å · mid-cell ELF slice · density and ELFNet on a ' + N + '×' + N + '×' + N + ' grid, DFT on ' + ND + '×' + ND + '×' + ND + ' · FlatResNet3D (4,232,989 parameters). Fields are from the calculation; network animations are schematic.',
     make: (api) => {
       const st = api.st, on = api.on, smooth = api.smooth, put = api.put, $ = api.$, $$ = api.$$, stage = api.stage, reduced = api.reduced;
       Object.assign(st, { f: [N - 1, 12], moved: false, split: 0.56, wipeTo: 0.56, wipeHeld: false });

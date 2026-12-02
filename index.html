@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Austin Ellis · computational chemistry</title>
-<meta name="description" content="Austin Ellis uses first-principles calculations, atomistic simulation, and machine learning to understand how bonding and reactivity shape materials, from high-pressure hydrides and electrides to reaction pathways and kinetics.">
+<meta name="description" content="Austin Ellis uses first-principles calculations, atomistic simulation, and machine learning to study how electronic structure and chemical bonding govern materials and reactivity.">
 <link rel="canonical" href="https://austinellis.org/">
 <meta property="og:title" content="Austin Ellis · computational chemistry">
-<meta property="og:description" content="Electronic structure, materials discovery, machine learning, high pressure, and electrides, with interactive 3D structures from the research.">
+<meta property="og:description" content="Computational chemistry, electronic structure, and machine learning for materials discovery, with interactive 3D structures and step-by-step figures.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://austinellis.org/">
 <meta property="og:image" content="https://austinellis.org/assets/img/og-nakh12.png">
@@ -17,7 +17,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://austinellis.org/assets/img/og-nakh12.png">
 <meta name="twitter:title" content="Austin Ellis · computational chemistry">
-<meta name="twitter:description" content="Electronic structure, materials discovery, machine learning, high pressure, and electrides.">
+<meta name="twitter:description" content="Computational chemistry, electronic structure, high-pressure materials, electrides, and machine learning.">
 <meta name="theme-color" content="#FAF9F5">
 <script>(function(){var t;try{t=localStorage.getItem('lp-theme')}catch(e){}document.documentElement.dataset.theme=t==='dark'?'dark':'light'})();</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='%231A1915'%3E%3Ccircle cx='4' cy='4' r='2.8'/%3E%3Ccircle cx='16' cy='4' r='2.8'/%3E%3Ccircle cx='4' cy='16' r='2.8'/%3E%3Ccircle cx='16' cy='16' r='2.8'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='2.4' fill='%23C9670F'/%3E%3C/svg%3E">
@@ -72,7 +72,7 @@ austinellis.org</a>
 <div class="hero-text">
 <h1>Austin Ellis</h1>
 <p class="affil">Research intern, Center for Nanophase Materials Sciences,<br> Oak Ridge National Laboratory</p>
-<p class="intro">I use first-principles calculations, atomistic simulation, and machine learning to understand how bonding and reactivity shape materials. My projects span superconducting hydrides and electrides under high pressure, defects in 2D materials, and neural networks that predict electronic structure. At Oak Ridge National Laboratory, I’m building automated workflows that use machine-learned interatomic potentials to discover reaction pathways and model their kinetics.</p>
+<p class="intro">I use first-principles calculations, atomistic simulation, and machine learning to study how electronic structure and chemical bonding govern materials and reactivity. My work spans high-pressure superhydrides, 2D electrides, and deep-Earth chemistry alongside neural networks that predict electron localization directly from crystal structure. At Oak Ridge National Laboratory, I am building automated workflows with machine-learned interatomic potentials to map reaction pathways and kinetics beyond the reach of direct DFT.</p>
 
 <p class="contacts">
 <a class="primary" href="AustinEllisCV.pdf">CV <span aria-hidden="true">↗</span></a>
@@ -128,8 +128,8 @@ austinellis.org</a>
 <p class="ref-k"><i>J. Mater. Inf.</i> <b>2026</b>, 6, 45 <span class="tag hot">Front cover</span></p>
 <h4><a href="https://www.oaepublish.com/articles/jmi.2026.44">ELFNet: electron localization from superposed atomic densities</a></h4>
 <p class="ref-au"><b>A. Ellis</b>, S. Ellis, M. Miao</p>
-<p class="ref-sum">A periodic 3D convolutional network maps inexpensive superposed atomic densities to DFT electron localization functions, so bonding and interstitial localization can be screened before a full calculation.</p>
-<p class="note"><b class="first">First author.</b> I designed, trained, and tested the network.</p>
+<p class="ref-sum">A periodic 3D convolutional network that predicts DFT electron localization functions directly from inexpensive superposed atomic densities, enabling rapid screening of bonding and interstitial localization prior to full DFT calculations.</p>
+<p class="note"><b class="first">First author.</b> I generated the training dataset and designed, trained, and benchmarked the network.</p>
 <p class="ref-links"><a href="https://www.oaepublish.com/articles/jmi.2026.44">Paper</a><a href="https://openreview.net/forum?id=VHX3ubJCuK">Workshop paper</a><a href="https://github.com/Austin243/ELFNet">Code</a><a href="posters/SeitzELF_3DCNN.pdf">Poster</a><a href="slides/ellis-aps-2026.pdf">Slides</a><a class="figlink" href="#scheme-2"><b>How it works</b><span>steps</span></a></p>
 </div>
 </article>
@@ -140,8 +140,8 @@ austinellis.org</a>
 <p class="ref-k"><i>J. Phys. Chem. Lett.</i> <b>2026</b>, 17 (29), 8198–8205</p>
 <h4><a href="https://doi.org/10.1021/acs.jpclett.6c01415">Emerging electride in molecular hydrogen metallization</a></h4>
 <p class="ref-au"><b>A. Ellis</b>, S. Ellis, A. Pandit, M. Miao</p>
-<p class="ref-sum">As solid hydrogen metallizes under pressure, electrons localize in the interstitial regions between H<sub>2</sub> molecules, an electride-like route that sets it apart from other molecular crystals.</p>
-<p class="note"><b class="first">First author.</b> I ran the PBE and HSE06 calculations and the analysis of the interstitial states.</p>
+<p class="ref-sum">Under high pressure, solid molecular hydrogen closes its band gap while H<sub>2</sub> molecules remain intact, populating interstitial quasi-atom channels between molecules through an electride-like metallization mechanism.</p>
+<p class="note"><b class="first">First author.</b> I led the project, ran the PBE and hybrid HSE06 calculations, and analyzed the interstitial states.</p>
 <p class="ref-links"><a href="https://doi.org/10.1021/acs.jpclett.6c01415">Paper</a><a href="slides/ellis-thesis-defense-2026.pdf">Thesis slides</a><a class="figlink" href="#scheme-h2"><b>How we did it</b><span>steps</span></a></p>
 </div>
 </article>
@@ -152,8 +152,8 @@ austinellis.org</a>
 <p class="ref-k"><i>Proc. Natl. Acad. Sci. U.S.A.</i> <b>2025</b>, 122, e2414911122</p>
 <h4><a href="https://doi.org/10.1073/pnas.2414911122">Iron redox chemistry in deep Earth</a></h4>
 <p class="ref-au">X. Wang, X. Feng, J. Li, Y. Lv, <b>A. Ellis</b>, S. Scott, A. Pandit, D. Khodagholian, R. J. Hemley, M. G. Jackson, F. J. Spera, S. A. T. Redfern, M. Miao</p>
-<p class="ref-sum">Large-scale first-principles calculations show that iron changes from electron donor to electron acceptor at core pressures, which affects which elements can enter Earth’s core.</p>
-<p class="note"><b>5th of 13 authors.</b> I mapped phase stability across Fe–p-block compounds with CALYPSO searches and HSE06 convex hulls, and ran the Bader charge analysis.</p>
+<p class="ref-sum">At Earth’s core pressures, compression reverses iron from an electron donor to an electron acceptor, enabling strong bonding with p-block elements that interact weakly with iron at ambient pressure and reshaping deep-Earth element partitioning.</p>
+<p class="note"><b>5th of 13 authors.</b> I ran CALYPSO structure searches, built HSE06 convex hulls across Fe–p-block systems, and carried out the Bader charge analysis.</p>
 <p class="ref-links"><a href="https://doi.org/10.1073/pnas.2414911122">Paper</a><a href="https://newsroom.csun.edu/2025/11/18/study-by-csun-prof-upends-understanding-of-what-happens-to-iron-at-earths-core/">CSUN Newsroom</a><a class="figlink" href="#scheme-iron"><b>How we did it</b><span>steps</span></a></p>
 </div>
 </article>
@@ -164,8 +164,8 @@ austinellis.org</a>
 <p class="ref-k"><i>J. Am. Chem. Soc.</i> <b>2025</b>, 147 (44), 40407–40419</p>
 <h4><a href="https://doi.org/10.1021/jacs.5c11731">Metal superhydrides from chemical templates</a></h4>
 <p class="ref-au">Y. Sun, <b>A. Ellis</b>, X. Chen, M. Miao</p>
-<p class="ref-sum">A template-guided machine-learning workflow found 13 new structural prototypes and 31 stable metal superhydrides, 19 of them with predicted T<sub>c</sub> above 100 K.</p>
-<p class="note"><b>2nd of 4 authors.</b> I helped build the training set and ran the template-guided CALYPSO searches and stability screening.</p>
+<p class="ref-sum">By evaluating bare metal sublattices with machine learning before introducing hydrogen, our template-guided workflow identified 13 new structural prototypes and 31 stable metal superhydrides, 19 with predicted T<sub>c</sub> above 100 K.</p>
+<p class="note"><b>2nd of 4 authors.</b> I helped curate the training set, extracted bare-lattice features, and ran the template-guided CALYPSO searches and stability screening.</p>
 <p class="ref-links"><a href="https://doi.org/10.1021/jacs.5c11731">Paper</a><a href="https://openreview.net/forum?id=dEtRvi7G5i">Workshop paper</a><a href="posters/ML_BatchedSuperhydrides.pdf">Poster</a><a class="figlink" href="#scheme-templates"><b>How we did it</b><span>steps</span></a></p>
 </div>
 </article>
@@ -176,8 +176,8 @@ austinellis.org</a>
 <p class="ref-k"><i>Adv. Funct. Mater.</i> <b>2025</b>, 35, 2415910</p>
 <h4><a href="https://doi.org/10.1002/adfm.202415910">Superconductivity in molecular hydrides</a></h4>
 <p class="ref-au">W. Zhao, <b>A. Ellis</b>, D. Duan, H. Wang, Q. Jiang, M. Du, T. Cui, M. Miao</p>
-<p class="ref-sum">Interstitial electrons act as chemical templates that assemble H<sub>2</sub> units in NaKH<sub>12</sub>, predicted to superconduct up to 245 K at a moderate 60 GPa.</p>
-<p class="note"><b>2nd of 8 authors.</b> I did the band-structure, density-of-states, crystal-orbital, and ELF analyses.</p>
+<p class="ref-sum">Interstitial quasi-atom states in the Na–K sublattice act as chemical templates that organize H<sub>2</sub> units and drive strong electron–phonon coupling in NaKH<sub>12</sub>, predicted to superconduct up to 245 K at 60 GPa.</p>
+<p class="note"><b>2nd of 8 authors.</b> I ran the sublattice, band-structure, density-of-states, crystal-orbital, and ELF analyses.</p>
 <p class="ref-links"><a href="https://doi.org/10.1002/adfm.202415910">Paper</a><a class="figlink" href="#scheme-nakh12"><b>How we did it</b><span>steps</span></a></p>
 </div>
 </article>
@@ -188,8 +188,8 @@ austinellis.org</a>
 <p class="ref-k"><i>J. Phys. Chem. Lett.</i> <b>2024</b>, 15 (23), 6174–6182</p>
 <h4><a href="https://doi.org/10.1021/acs.jpclett.4c01263">Tunable electrides on monolayer TMDCs</a></h4>
 <p class="ref-au">Y. Sun, <b>A. Ellis</b>, S. Diaz, W. Li, M. Miao</p>
-<p class="ref-sum">Chalcogen vacancies strengthen the weak electride character of monolayer transition-metal dichalcogenides to the level of known electrides, and the vacancy states help catalyze hydrogen evolution.</p>
-<p class="note"><b>2nd of 5 authors.</b> I analyzed the vacancy states with ELF, charge-density differences, and band structures, and helped with the H-adsorption calculations.</p>
+<p class="ref-sum">Introducing chalcogen vacancies into monolayer transition-metal dichalcogenides traps interstitial electrons at the defect sites, creating tunable 2D electrides whose localized states regulate hydrogen evolution catalysis.</p>
+<p class="note"><b>2nd of 5 authors.</b> I analyzed the vacancy states using ELF, charge-density differences, and band structures, and contributed to the hydrogen-adsorption calculations.</p>
 <p class="ref-links"><a href="https://doi.org/10.1021/acs.jpclett.4c01263">Paper</a><a href="posters/TunableElectride_TMDCs.pdf">Poster</a><a class="figlink" href="#scheme-tmdc"><b>How we did it</b><span>steps</span></a></p>
 </div>
 </article>
@@ -206,7 +206,7 @@ austinellis.org</a>
 <p class="ref-k"><i>ChemRxiv</i> <b>2026</b> <span class="tag">Preprint</span></p>
 <h4><a href="https://doi.org/10.26434/chemrxiv.15012574/v1">Accuracy and limits of pretrained interatomic potentials across molecular reaction pathways</a></h4>
 <p class="ref-au"><b>A. Ellis</b>, R. Morelock, S. Bagchi, A. M. dos Santos, M. Goswami, J. Jakowski, J. Huang, P. Ganesh, I. Ivanov</p>
-<p class="ref-sum">Fifteen pretrained interatomic potentials are compared with DFT on 9,017 gas-phase reaction pathways. Models trained on molecular data are the most accurate, and the best, UMA-M OMol, reproduces 96% of 3,713 CHNO barriers within 1 kcal mol<sup>−1</sup>.</p>
+<p class="ref-sum">We benchmarked 15 pretrained machine-learned interatomic potentials against DFT across 9,017 gas-phase reaction pathways. Models trained on molecular data achieve the highest accuracy, with UMA-M OMol reproducing 96% of 3,713 CHNO barriers within 1 kcal mol<sup>−1</sup>.</p>
 <p class="note"><b class="first">First author.</b></p>
 <p class="ref-links"><a href="https://doi.org/10.26434/chemrxiv.15012574/v1">Preprint</a><a href="ornl.html">The project</a></p>
 </div>
@@ -218,7 +218,7 @@ austinellis.org</a>
 <p class="ref-k"><i>arXiv</i> <b>2026</b>, 2110.07865 <span class="tag">Preprint</span></p>
 <h4><a href="https://arxiv.org/abs/2110.07865">A practical route to demonstrating core reactivity in Cs polyoxides under pressure</a></h4>
 <p class="ref-au">Y. Sun, S. Ellis, D. Khodagholian, L. Wyke, <b>A. Ellis</b>, P. C. Müller, B. N. Schüpp, R. Nelson, R. Dronskowski, M. Miao</p>
-<p class="ref-sum">First-principles structure searches show that the polyoxygen units of Cs–O compounds break down under pressure as the Cs core electrons begin to participate in bonding.</p>
+<p class="ref-sum">First-principles structure searches across high-pressure Cs–O compounds show that O–O polyoxygen units dissociate under compression as Cs 5p core electrons enter covalent bonding with oxygen, offering a practical solid-state alternative to fluorides for testing core reactivity.</p>
 <p class="note"><b>5th of 10 authors.</b></p>
 <p class="ref-links"><a href="https://arxiv.org/abs/2110.07865">Preprint</a><a href="posters/Cs_polyoxide_CoreReactivity.pdf">Poster</a><a class="figlink" href="#scheme-cso"><b>How we did it</b><span>steps</span></a></p>
 </div>
@@ -230,7 +230,7 @@ austinellis.org</a>
 <p class="ref-k"><i>arXiv</i> <b>2026</b>, 2611.06009 <span class="tag">Preprint</span></p>
 <h4><a href="https://arxiv.org/abs/2611.06009">Core reactivity in Cs–Ba–O ternary system under pressure</a></h4>
 <p class="ref-au">S. Ellis, <b>A. Ellis</b>, L. Wyke, C. Taylor, M. Miao</p>
-<p class="ref-sum">High pressure can bring the Cs 5p core electrons into covalent bonding. Structure searches in the Cs–Ba–O system at 150 and 250 GPa find CsBa<sub>3</sub>O<sub>8</sub> and CsBaO<sub>4</sub> on the convex hull at 250 GPa, with weak Cs 5p–O 2p bonding and intact O<sub>2</sub> units. Cs<sub>2</sub>BaO<sub>3</sub> shows stronger bonding but is metastable.</p>
+<p class="ref-sum">Structure searches in the Cs–Ba–O system at 150 and 250 GPa test whether solid Cs<sub>2</sub>O and BaO<sub>2</sub> can serve as practical precursors for Cs 5p core bonding. At 250 GPa, CsBa<sub>3</sub>O<sub>8</sub> and CsBaO<sub>4</sub> are stable with intact O<sub>2</sub> units, while metastable Cs<sub>2</sub>BaO<sub>3</sub> develops stronger covalent Cs 5p–O 2p bonds.</p>
 <p class="note"><b>2nd of 5 authors.</b></p>
 <p class="ref-links"><a href="https://arxiv.org/abs/2611.06009">Preprint</a><a class="figlink" href="#scheme-csbao"><b>How we did it</b><span>steps</span></a></p>
 </div>
@@ -242,7 +242,7 @@ austinellis.org</a>
 <p class="ref-k"><i>ChemRxiv</i> <b>2026</b> <span class="tag">Preprint</span></p>
 <h4><a href="https://doi.org/10.26434/chemrxiv.15011092/v1">WISP: learning spin-resolved electron localization from atomic environments</a></h4>
 <p class="ref-au"><b>A. Ellis</b></p>
-<p class="ref-sum">A network that predicts the electron localization function of both spin channels at any point in a crystal, from the atomic structure and the magnetic moments on the atoms. On 21,922 held-out structures the mean absolute error is 0.011 per channel on the ELF scale of 0 to 1.</p>
+<p class="ref-sum">An equivariant graph-to-field network that predicts spin-resolved electron localization functions at any point in a crystal from atomic positions and magnetic moments, with exact spin-reversal symmetry and a mean absolute error of 0.011 per channel across 21,922 held-out structures.</p>
 <p class="note"><b class="first">Sole author.</b></p>
 <p class="ref-links"><a href="https://doi.org/10.26434/chemrxiv.15011092/v1">Preprint</a><a class="figlink" href="#scheme-1"><b>How it works</b><span>steps</span></a></p>
 </div>
@@ -262,8 +262,8 @@ austinellis.org</a>
 <!-- ================= figures ================= -->
 <section class="sec" id="figures" aria-labelledby="figures-h">
 <div class="sec-head"><h2 id="figures-h">Figures</h2>
-<p class="sec-sub">Each card goes through one paper step by step. Use the arrows or the arrow keys to move between cards. Drag a figure to rotate it, and pinch or ⌘/ctrl-scroll to zoom.</p></div>
-<noscript><p class="sec-sub">The 3D figures need JavaScript.</p></noscript>
+<p class="sec-sub">Interactive step-by-step walkthroughs of my papers and preprints. Switch cards with the tabs or arrow keys, drag any 3D structure to rotate it, and pinch or ⌘/Ctrl-scroll to zoom.</p></div>
+<noscript><p class="sec-sub">JavaScript is required to load the interactive 3D figures.</p></noscript>
 
 <div class="papers-bar">
 <div class="paper-names" role="group" aria-label="Papers">
@@ -284,7 +284,7 @@ austinellis.org</a>
 <!-- WISP: how it works, ending on its predictions next to DFT -->
 <article class="paper" id="wisp">
 <div class="sub-head"><h3>WISP</h3>
-<p>A network that predicts the electron localization function of both spin channels at any point in a crystal, from the atomic structure and the magnetic moments on the atoms (<a class="cite" href="#ref-wisp" data-ref="wisp">ChemRxiv 2026</a>).</p></div>
+<p>How an equivariant network encodes local atomic environments and magnetic moments to predict spin-resolved ELF at arbitrary points in a crystal (<a class="cite" href="#ref-wisp" data-ref="wisp">ChemRxiv 2026</a>).</p></div>
 <figure class="fig scheme" id="scheme-1"></figure>
 <figure class="fig wide" id="fig-wisp"></figure>
 </article>
@@ -292,7 +292,7 @@ austinellis.org</a>
 <!-- ELFNet -->
 <article class="paper" id="elfnet">
 <div class="sub-head"><h3>ELFNet</h3>
-<p>A periodic 3D convolutional network that maps inexpensive superposed atomic densities to DFT electron localization functions, so bonding and interstitial localization can be screened before a full calculation (<a class="cite" href="#ref-elfnet" data-ref="elfnet">J. Mater. Inf. 2026</a>).</p></div>
+<p>How a periodic 3D convolutional network maps superposed atomic density grids to DFT-quality ELF fields for high-throughput screening (<a class="cite" href="#ref-elfnet" data-ref="elfnet">J. Mater. Inf. 2026</a>).</p></div>
 <figure class="fig scheme" id="scheme-2"></figure>
 <figure class="fig wide" id="fig-elfnet"></figure>
 </article>
@@ -300,45 +300,45 @@ austinellis.org</a>
 <!-- the published papers, newest first -->
 <article class="paper" id="hydrogen">
 <div class="sub-head"><h3>Emerging electride in molecular hydrogen metallization</h3>
-<p>As solid hydrogen metallizes under pressure, electrons localize in the interstitial regions between H<sub>2</sub> molecules, an electride-like route that sets it apart from other molecular crystals (<a class="cite" href="#ref-h2" data-ref="h2">J. Phys. Chem. Lett. 2026</a>).</p></div>
+<p>How compression closes the band gap in solid H<sub>2</sub> while keeping H<sub>2</sub> molecules intact, populating interstitial quasi-atom channels between them (<a class="cite" href="#ref-h2" data-ref="h2">J. Phys. Chem. Lett. 2026</a>).</p></div>
 <figure class="fig scheme" id="scheme-h2"></figure>
 </article>
 
 <article class="paper" id="iron">
 <div class="sub-head"><h3>Iron redox chemistry in deep Earth</h3>
-<p>Large-scale first-principles calculations show that iron changes from electron donor to electron acceptor at core pressures, which affects which elements can enter Earth’s core (<a class="cite" href="#ref-fe" data-ref="fe">Proc. Natl. Acad. Sci. U.S.A. 2025</a>).</p></div>
+<p>How high pressure reverses iron from an electron donor to an electron acceptor across 23 p-block elements, altering both bonding and crystal packing (<a class="cite" href="#ref-fe" data-ref="fe">Proc. Natl. Acad. Sci. U.S.A. 2025</a>).</p></div>
 <figure class="fig scheme" id="scheme-iron"></figure>
 </article>
 
 <article class="paper" id="templates">
 <div class="sub-head"><h3>Metal superhydrides from chemical templates</h3>
-<p>A template-guided machine-learning workflow found 13 new structural prototypes and 31 stable metal superhydrides, 19 of them with predicted T<sub>c</sub> above 100 K (<a class="cite" href="#ref-superhydrides" data-ref="superhydrides">J. Am. Chem. Soc. 2025</a>).</p></div>
+<p>How machine learning on bare metal sublattices screens thousands of candidate hosts prior to hydrogen structure searches (<a class="cite" href="#ref-superhydrides" data-ref="superhydrides">J. Am. Chem. Soc. 2025</a>).</p></div>
 <figure class="fig scheme" id="scheme-templates"></figure>
 </article>
 
 <article class="paper" id="nakh12">
 <div class="sub-head"><h3>Superconductivity in molecular hydrides</h3>
-<p>Interstitial electrons act as chemical templates that assemble H<sub>2</sub> units in NaKH<sub>12</sub>, predicted to superconduct up to 245 K at a moderate 60 GPa (<a class="cite" href="#ref-nakh12" data-ref="nakh12">Adv. Funct. Mater. 2025</a>).</p></div>
+<p>How interstitial quasi-atom states in the bare Na–K sublattice act as a chemical template that assembles H<sub>2</sub> units and drives electron–phonon coupling in NaKH<sub>12</sub> (<a class="cite" href="#ref-nakh12" data-ref="nakh12">Adv. Funct. Mater. 2025</a>).</p></div>
 <figure class="fig scheme" id="scheme-nakh12"></figure>
 </article>
 
 <article class="paper" id="tmdc">
 <div class="sub-head"><h3>Tunable electrides on monolayer TMDCs</h3>
-<p>Chalcogen vacancies strengthen the weak electride character of monolayer transition-metal dichalcogenides to the level of known electrides, and the vacancy states help catalyze hydrogen evolution (<a class="cite" href="#ref-tmdc" data-ref="tmdc">J. Phys. Chem. Lett. 2024</a>).</p></div>
+<p>How a sulfur vacancy in monolayer MoS<sub>2</sub> traps localized interstitial electrons and creates a tunable catalytic site (<a class="cite" href="#ref-tmdc" data-ref="tmdc">J. Phys. Chem. Lett. 2024</a>).</p></div>
 <figure class="fig scheme" id="scheme-tmdc"></figure>
 </article>
 
 <!-- the preprints: each ends on a slide with its 3D figure -->
 <article class="paper" id="cs-polyoxides">
 <div class="sub-head"><h3>Core reactivity in Cs polyoxides</h3>
-<p>First-principles structure searches show that the polyoxygen units of Cs–O compounds break down under pressure as the Cs core electrons begin to participate in bonding (<a class="cite" href="#ref-cs-polyoxides" data-ref="cs-polyoxides">arXiv 2026</a>).</p></div>
+<p>How compression dissociates O–O peroxide pairs in CsO and activates Cs 5p core electrons into covalent Cs–O bonds (<a class="cite" href="#ref-cs-polyoxides" data-ref="cs-polyoxides">arXiv 2026</a>).</p></div>
 <figure class="fig scheme" id="scheme-cso"></figure>
 <figure class="fig" id="fig-cso"></figure>
 </article>
 
 <article class="paper" id="cs-core">
 <div class="sub-head"><h3>Core reactivity in the Cs–Ba–O system</h3>
-<p>Structure searches in the Cs–Ba–O system at 150 and 250 GPa find CsBa<sub>3</sub>O<sub>8</sub> and CsBaO<sub>4</sub> on the convex hull at 250 GPa, with weak Cs 5p–O 2p bonding and intact O<sub>2</sub> units, whereas Cs<sub>2</sub>BaO<sub>3</sub> shows stronger bonding but is metastable (<a class="cite" href="#ref-cs-core" data-ref="cs-core">arXiv 2026</a>).</p></div>
+<p>How a solid Cs<sub>2</sub>O and BaO<sub>2</sub> mixture evolves at 150–250 GPa as a practical precursor route to Cs 5p core reactivity (<a class="cite" href="#ref-cs-core" data-ref="cs-core">arXiv 2026</a>).</p></div>
 <figure class="fig scheme" id="scheme-csbao"></figure>
 <figure class="fig" id="fig-cs2bao3"></figure>
 </article>
@@ -352,29 +352,29 @@ austinellis.org</a>
 <p class="sec-sub"><a class="more" href="updates.html">All updates, with photos →</a></p></div>
 <div class="row">
 <ol class="news" reversed>
-<li><a class="when" href="updates.html#v18"><time datetime="2026-11">Nov 2026</time></a><p>Posted a preprint from my Oak Ridge work on ChemRxiv, <em>Accuracy and Limits of Pretrained Interatomic Potentials Across Molecular Reaction Pathways</em>.</p></li>
-<li><a class="when" href="updates.html#v17"><time datetime="2026-11">Nov 2026</time></a><p>CSUN Newsroom published an article about our ELFNet paper.</p></li>
-<li><a class="when" href="updates.html#v16"><time datetime="2026-11">Nov 2026</time></a><p>Gave a talk at SESAPS 2026 in Kennesaw, Georgia, on my ORNL work on acetonitrile reactions, supported by a SESAPS travel award.</p></li>
+<li><a class="when" href="updates.html#v18"><time datetime="2026-11">Nov 2026</time></a><p>Posted our Oak Ridge MLIP benchmark preprint on ChemRxiv, <em>Accuracy and Limits of Pretrained Interatomic Potentials Across Molecular Reaction Pathways</em>.</p></li>
+<li><a class="when" href="updates.html#v17"><time datetime="2026-11">Nov 2026</time></a><p>CSUN Newsroom published a story highlighting our ELFNet paper.</p></li>
+<li><a class="when" href="updates.html#v16"><time datetime="2026-11">Nov 2026</time></a><p>Gave a talk at SESAPS 2026 in Kennesaw, Georgia on my ORNL acetonitrile reaction work, supported by a SESAPS travel award.</p></li>
 <li><a class="when" href="updates.html#v15"><time datetime="2026-11">Nov 2026</time></a><p>Our OSI Hackathon project, <em>Electride Detectives</em>, received an MDRI Horizon Award.</p></li>
-<li><a class="when" href="updates.html#v14"><time datetime="2026-11">Nov 2026</time></a><p>Our preprint <em>Core Reactivity in Cs–Ba–O Ternary System under Pressure</em> was posted on arXiv.</p></li>
-<li><a class="when" href="updates.html#v13"><time datetime="2026-10">Oct 2026</time></a><p>Posted my preprint, <em>WISP: Learning Spin-Resolved Electron Localization from Atomic Environments</em>, on ChemRxiv.</p></li>
-<li><a class="when" href="updates.html#v12"><time datetime="2026-10">Oct 2026</time></a><p>Our ELFNet paper was selected for the front cover of the <em>Journal of Materials Informatics</em>, Volume 6, Issue 3.</p></li>
-<li><a class="when" href="updates.html#v11"><time datetime="2026-10">Oct 2026</time></a><p>Took part in the Open Scientific Intelligence (OSI) Hackathon with an ORNL team. We built <em>Electride Detectives</em>, a swarm of LLM agents that reason about what makes a material an electride.</p></li>
+<li><a class="when" href="updates.html#v14"><time datetime="2026-11">Nov 2026</time></a><p>Posted our preprint <em>Core Reactivity in Cs–Ba–O Ternary System under Pressure</em> on arXiv.</p></li>
+<li><a class="when" href="updates.html#v13"><time datetime="2026-10">Oct 2026</time></a><p>Posted my WISP preprint, <em>WISP: Learning Spin-Resolved Electron Localization from Atomic Environments</em>, on ChemRxiv.</p></li>
+<li><a class="when" href="updates.html#v12"><time datetime="2026-10">Oct 2026</time></a><p>Our ELFNet paper was selected for the front cover of the <em>Journal of Materials Informatics</em> (Volume 6, Issue 3).</p></li>
+<li><a class="when" href="updates.html#v11"><time datetime="2026-10">Oct 2026</time></a><p>Participated in the Open Scientific Intelligence (OSI) Hackathon with an ORNL team, building <em>Electride Detectives</em>, a multi-agent LLM system that reasons about what makes a material an electride.</p></li>
 <li><a class="when" href="updates.html#v10"><time datetime="2026-09">Sep 2026</time></a><p>Published my first-author ELFNet paper, <em>Prediction of Electron Localization Functions from Superposed Atomic Densities for Accelerated Superhydride Discovery</em>, in the <em>Journal of Materials Informatics</em>.</p></li>
-<li><a class="when" href="updates.html#v9"><time datetime="2026-08">Aug 2026</time></a><p>Attended my first CNMS User Meeting at Oak Ridge and presented a poster on my internship work.</p></li>
+<li><a class="when" href="updates.html#v9"><time datetime="2026-08">Aug 2026</time></a><p>Attended my first CNMS User Meeting at Oak Ridge and presented a poster on my internship research.</p></li>
 <li><a class="when" href="updates.html#v8"><time datetime="2026-07">Jul 2026</time></a><p>Published my first-author paper, <em>Emerging Electride Behavior and Metallization in Molecular Hydrogen under High Pressure</em>, in <em>The Journal of Physical Chemistry Letters</em>.</p></li>
-<li><a class="when" href="updates.html#v7"><time datetime="2026-05">May 2026</time></a><p>Started a research internship at Oak Ridge National Laboratory’s Center for Nanophase Materials Sciences.</p></li>
+<li><a class="when" href="updates.html#v7"><time datetime="2026-05">May 2026</time></a><p>Started my research internship at Oak Ridge National Laboratory’s Center for Nanophase Materials Sciences.</p></li>
 <li><a class="when" href="updates.html#v6"><time datetime="2026-05">May 2026</time></a><p>Defended my M.S. thesis, <em>From New Chemistry to New Materials: Computational and Data-Driven Discovery</em>, at CSU Northridge.</p></li>
-<li><a class="when" href="updates.html#v5"><time datetime="2026-03">Mar 2026</time></a><p>Talk at the APS Global Physics Summit in Denver on predicting electron localization functions with a 3D CNN, supported by a DCOMP travel award.</p></li>
-<li><a class="when" href="updates.html#v4"><time datetime="2026-02">Feb 2026</time></a><p>Led the semester’s first Chemistry and Biochemistry Journal Club meeting, on <em>Metallic Oxides and the Overlooked Role of Bandwidth</em>.</p></li>
-<li><a class="when" href="updates.html#v3"><time datetime="2026-01">Jan 2026</time></a><p>Two posters at the Gordon Research Conference on Multifunctional Materials and Structures, Ventura.</p></li>
-<li><a class="when" href="updates.html#v2"><time datetime="2025-12">Dec 2025</time></a><p>NeurIPS AI4Mat 2025, San Diego: two posters and a travel grant.</p></li>
-<li><a class="when" href="updates.html#v1"><time datetime="2025-11">Nov 2025</time></a><p>CSUN Newsroom featured our work on the pressure-driven redox reversal of iron in Earth’s core.</p></li>
+<li><a class="when" href="updates.html#v5"><time datetime="2026-03">Mar 2026</time></a><p>Gave a talk at the APS Global Physics Summit in Denver on predicting electron localization functions with a 3D CNN, supported by an APS DCOMP travel award.</p></li>
+<li><a class="when" href="updates.html#v4"><time datetime="2026-02">Feb 2026</time></a><p>Led the semester’s first CSUN Chemistry and Biochemistry Journal Club meeting, discussing <em>Metallic Oxides and the Overlooked Role of Bandwidth</em>.</p></li>
+<li><a class="when" href="updates.html#v3"><time datetime="2026-01">Jan 2026</time></a><p>Presented two posters at the Gordon Research Conference on Multifunctional Materials and Structures in Ventura.</p></li>
+<li><a class="when" href="updates.html#v2"><time datetime="2025-12">Dec 2025</time></a><p>Presented two posters at NeurIPS AI4Mat 2025 in San Diego, supported by a workshop travel grant.</p></li>
+<li><a class="when" href="updates.html#v1"><time datetime="2025-11">Nov 2025</time></a><p>CSUN Newsroom featured our PNAS study on pressure-driven iron redox reversal in Earth’s core.</p></li>
 </ol>
 <aside>
 <figure class="mfig">
 <a href="https://www.oaepublish.com/volumes/jmi.2052"><img src="assets/img/jmi-cover-6-3.webp" width="800" height="1131" alt="Front cover of the Journal of Materials Informatics, Volume 6, Issue 3, showing the ELFNet paper" loading="lazy" decoding="async"></a>
-<figcaption>The front cover of the <em>Journal of Materials Informatics</em>, Volume 6, Issue 3, September 2026.</figcaption>
+<figcaption>Front cover of the <em>Journal of Materials Informatics</em>, Volume 6, Issue 3 (September 2026), featuring our ELFNet paper.</figcaption>
 </figure>
 </aside>
 </div>
@@ -387,7 +387,7 @@ austinellis.org</a>
 <div>
 <div class="bio">
 <img src="assets/img/portrait.webp" width="720" height="720" alt="Portrait of Austin Ellis" loading="lazy" decoding="async">
-<p>I’m preparing to apply to a Ph.D. program. I’m broadly interested in quantum and energy-relevant materials, condensed-phase chemical systems, and structure–property relationships across inorganic and materials chemistry.</p>
+<p>My computational chemistry research began during my M.S. at CSU Northridge in Dr. Maosheng Miao’s group, and I am currently a research intern at Oak Ridge National Laboratory. I am applying to Ph.D. programs for fall 2027.</p>
 </div>
 <div class="facts">
 <h3>Education</h3>
@@ -447,12 +447,12 @@ austinellis.org</a>
 <aside>
 <div class="side-block" id="outreach">
 <h3>Outreach</h3>
-<p>Co-founder and vice president of CSUN’s first Chemistry and Biochemistry Journal Club; CSUNposium and CSUN Science Day.</p>
-<p class="links"><a href="teaching.html">More →</a></p>
+<p>Co-founder and vice president of CSUN’s first Chemistry and Biochemistry Journal Club, along with undergraduate mentoring, lab tours, and demos for CSUNposium and CSUN Science Day.</p>
+<p class="links"><a href="teaching.html">Outreach &amp; mentoring →</a></p>
 </div>
 <div class="side-block" id="code">
 <h3>HPC and code</h3>
-<p>Managed two NSF-funded CSUN clusters: Linux, Slurm, and the chemistry and ML stacks on them.</p>
+<p>Managed two NSF-funded research clusters at CSUN (Linux, Slurm, and the chemistry and ML software stacks), and now deploy reactive MLIP workflows on DOE supercomputers including Perlmutter and Frontier.</p>
 <p class="links"><a href="https://github.com/Austin243/ReactionFlow">ReactionFlow</a><a href="https://github.com/Austin243/ELFNet">ELFNet</a><a href="https://github.com/Austin243/ElecTrace">ElecTrace</a><a href="https://github.com/Austin243/layer-toolkit">layer-toolkit</a><a href="https://github.com/Austin243/calypso-setup">calypso-setup</a></p>
 <p class="links"><a href="technical.html">HPC and code →</a></p>
 </div>
